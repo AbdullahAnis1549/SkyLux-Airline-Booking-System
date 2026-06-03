@@ -1,0 +1,128 @@
+@model WebApplication11.Models.ViewModels.FlightSearchViewModel
+@{
+    ViewData["Title"] = "Available Flights - SkyLux";
+}
+
+<div class="inner-hero-section">
+    <div class="container">
+        <h1 class="text-white fw-bold display-4 brand-font">Find Your Next Adventure</h1>
+        <p class="text-white-50 fs-5 mb-0">Discover top-rated destinations and book premium flights with SkyLux Airlines.</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <!-- Search Form -->
+    <div class="glass-panel p-4 mb-5 shadow-sm" style="margin-top: -5rem; background: rgba(255, 255, 255, 0.98); border: 1px solid var(--emirates-gold);">
+        <form asp-controller="Home" asp-action="Index" method="get">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted text-uppercase" style="letter-spacing: 0.5px;">From</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-plane-departure text-muted"></i></span>
+                        <input type="text" name="fromCity" class="form-control bg-light border-0 py-2.5" placeholder="Departure City" value="@Context.Request.Query["fromCity"]" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted text-uppercase" style="letter-spacing: 0.5px;">To</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-plane-arrival text-muted"></i></span>
+                        <input type="text" name="toCity" class="form-control bg-light border-0 py-2.5" placeholder="Arrival City" value="@Context.Request.Query["toCity"]" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted text-uppercase" style="letter-spacing: 0.5px;">Departure Date</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fa-solid fa-calendar-day text-muted"></i></span>
+                        <input type="date" name="departureDate" class="form-control bg-light border-0 py-2.5" value="@Context.Request.Query["departureDate"]" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-airline w-100 py-2.5 fw-bold">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i> Search Flights
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <h2 class="mb-0 brand-font fw-bold text-dark"><i class="fa-solid fa-plane-tail me-2 text-warning"></i>Available Flights</h2>
+        <span class="badge bg-dark px-3 py-2 fw-semibold">@(Model.Flights?.Count ?? 0) flights found</span>
+    </div>
+
+    @if (Model.Flights == null || !Model.Flights.Any())
+    {
+        <div class="search-alert alert alert-warning shadow-sm p-4 text-center">
+            <i class="fa-solid fa-triangle-exclamation fs-3 text-warning mb-2 d-block"></i>
+            <h5 class="fw-bold">No flights found</h5>
+            <p class="text-muted mb-0">We couldn't find flights matching your search criteria. Please adjust your details and try again.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var flight in Model.Flights)
+            {
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm airline-card">
+                        <div class="card-body p-4">
+                            <div class="row align-items-center g-4">
+                                <!-- Flight Number & Code -->
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="bg-light p-3 rounded text-center" style="min-width: 65px; border-left: 3px solid var(--emirates-gold);">
+                                            <i class="fa-solid fa-plane text-warning fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <small class="text-muted text-uppercase fw-bold d-block" style="font-size:0.75rem; letter-spacing:0.5px;">Flight Number</small>
+                                            <h5 class="fw-bold mb-0 text-dark">@flight.FlightNumber</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Route Visualization -->
+                                <div class="col-md-5">
+                                    <div class="route-container">
+                                        <div class="route-airport text-start">
+                                            <h4>@flight.DepartureCity.Substring(0, Math.Min(3, flight.DepartureCity.Length)).ToUpper()</h4>
+                                            <span>@flight.DepartureCity</span>
+                                            <small class="d-block text-muted mt-1 fw-semibold">@flight.DepartureTime.ToString("hh:mm tt")</small>
+                                        </div>
+                                        
+                                        <div class="route-line-wrapper">
+                                            <span class="route-duration">@((flight.ArrivalTime - flight.DepartureTime).ToString(@"h\h\ m\m"))</span>
+                                            <div class="route-visual-line">
+                                                <i class="fa-solid fa-plane route-plane"></i>
+                                            </div>
+                                            <small class="text-muted mt-1" style="font-size: 0.7rem;">Direct Flight</small>
+                                        </div>
+                                        
+                                        <div class="route-airport text-end">
+                                            <h4>@flight.ArrivalCity.Substring(0, Math.Min(3, flight.ArrivalCity.Length)).ToUpper()</h4>
+                                            <span>@flight.ArrivalCity</span>
+                                            <small class="d-block text-muted mt-1 fw-semibold">@flight.ArrivalTime.ToString("hh:mm tt")</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Price & Details -->
+                                <div class="col-md-2 text-md-center">
+                                    <small class="text-muted text-uppercase fw-bold d-block" style="font-size:0.75rem; letter-spacing:0.5px;">Price</small>
+                                    <h3 class="fw-bold mb-0 text-dark" style="font-family: 'Inter', sans-serif;">$@flight.Price</h3>
+                                    <small class="text-success fw-semibold"><i class="fa-solid fa-shield-check me-1"></i>Tax Included</small>
+                                </div>
+                                
+                                <!-- View Details Action -->
+                                <div class="col-md-2 text-md-end">
+                                    <a asp-controller="Home" asp-action="FlightDetails" asp-route-id="@flight.Id" class="btn btn-airline w-100 py-3 fw-bold">
+                                        Select Flight <i class="fa-solid fa-chevron-right ms-1" style="font-size: 0.8rem;"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

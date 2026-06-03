@@ -1,0 +1,72 @@
+@model IEnumerable<WebApplication11.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Manage Personnel";
+}
+
+<div class="dash-container">
+    <partial name="_AdminSidebar" />
+
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Personnel & Roles</h2>
+                <small class="text-muted">Manage system users, staff assignments, and administrative roles.</small>
+            </div>
+        </header>
+
+        <div class="dash-card-main">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr class="small text-uppercase text-muted">
+                            <th class="ps-4">User Details</th>
+                            <th>Contact</th>
+                            <th>Designated Role</th>
+                            <th class="text-end pe-4">Management</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        <img src="https://ui-avatars.com/api/?name=@(user.Name)&background=random" class="rounded-pill me-3" width="40" />
+                                        <div>
+                                            <div class="fw-bold">@user.Name</div>
+                                            <div class="small @(user.VerifyStatus == true ? "text-success" : "text-muted")">
+                                                <i class="fa-solid fa-circle-check me-1"></i> @(user.VerifyStatus == true ? "Verified" : "Pending")
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="small text-dark fw-bold">@user.Email</div>
+                                    <div class="small text-muted">@user.Phone</div>
+                                </td>
+                                <td>
+                                    <form asp-action="UpdateUserRole" method="post" class="d-flex gap-2 align-items-center">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="userId" value="@user.Id" />
+                                        <select name="newRole" class="form-select form-select-sm border-0 bg-light" style="width: 120px;" onchange="this.form.submit()">
+                                            <option value="user" selected=@(user.UserRole.ToLower() == "user")>User</option>
+                                            <option value="staff" selected=@(user.UserRole.ToLower() == "staff")>Staff</option>
+                                            <option value="admin" selected=@(user.UserRole.ToLower() == "admin")>Admin</option>
+                                        </select>
+                                    </form>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <form asp-action="DeleteUser" method="post" onsubmit="return confirm('Delete this user?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger shadow-sm"><i class="fa-solid fa-user-minus"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>

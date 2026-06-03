@@ -1,0 +1,60 @@
+@model IEnumerable<WebApplication11.Models.Booking>
+@{
+    ViewData["Title"] = "Payment History";
+}
+
+<div class="dash-container">
+    <partial name="_AdminSidebar" />
+
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Financial Transactions</h2>
+                <small class="text-muted">A complete history of all paid flight bookings.</small>
+            </div>
+            <div class="bg-success text-white px-3 py-2 rounded shadow-sm small">
+                <i class="fa-solid fa-vault me-1"></i> Total Collected: $@Model.Sum(p => p.TotalAmount).ToString("N2")
+            </div>
+        </header>
+
+        <div class="dash-card-main p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle datatable">
+                    <thead class="bg-light">
+                        <tr class="small text-uppercase text-muted">
+                            <th class="ps-4">Transaction ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Date & Time</th>
+                            <th class="text-end pe-4">Method Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var payment in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-bold text-dark">TXN-@(payment.PNR)</div>
+                                    <small class="text-muted">Order Ref: #@payment.Id</small>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@payment.User?.Name</div>
+                                    <div class="small">@payment.User?.Email</div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-success">$@payment.TotalAmount.ToString("N2")</div>
+                                </td>
+                                <td>@payment.BookingDate.ToString("dd MMM yyyy, HH:mm")</td>
+                                <td class="text-end pe-4">
+                                    <span class="badge bg-success-light text-success border border-success px-3 py-1">
+                                        <i class="fa-solid fa-circle-check me-1"></i> SUCCESSFUL
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,59 @@
+@model WebApplication11.Models.ViewModels.CreateBookingViewModel
+@{
+    ViewData["Title"] = "Confirm Tickets - SkyLux";
+}
+
+<div class="inner-hero-section">
+    <div class="container">
+        <h1 class="text-white fw-bold display-4 brand-font">Ticket Selection</h1>
+        <p class="text-white-50 fs-5 mb-0">Confirm passenger count before choosing seat assignments.</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="premium-card shadow border">
+                <div class="text-center mb-4">
+                    <i class="fa-solid fa-plane-departure fs-2 text-warning mb-3"></i>
+                    <h3 class="brand-font fw-bold text-dark">Book Flight @Model.Flight.FlightNumber</h3>
+                    <p class="text-muted">@Model.Flight.DepartureCity to @Model.Flight.ArrivalCity</p>
+                </div>
+
+                <form asp-action="CreateBooking" method="post" class="mt-4">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="flightId" value="@Model.Flight.Id" />
+                    
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger px-3 py-2 border-0 mb-4"></div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted text-uppercase mb-2">Number of Seats (Passengers)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="fa-solid fa-users text-muted"></i></span>
+                            <input class="form-control bg-light border-0 py-2.5" type="number" min="1" max="10" name="seatsBooked" value="@Model.SeatsBooked" required />
+                        </div>
+                        <small class="text-muted mt-1 d-block">You can book up to 10 seats per transaction.</small>
+                    </div>
+
+                    <div class="bg-light p-3 rounded border mb-4 d-flex justify-content-between align-items-center">
+                        <span class="text-muted fw-semibold">Price per seat:</span>
+                        <h4 class="fw-bold text-danger mb-0" style="font-family:'Inter';">$@Model.Flight.Price</h4>
+                    </div>
+
+                    <div class="d-flex gap-3 justify-content-between border-top pt-4">
+                        <a asp-controller="Home" asp-action="FlightDetails" asp-route-id="@Model.Flight.Id" class="btn btn-airline-outline">
+                            <i class="fa-solid fa-arrow-left me-2"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-airline px-4 py-3 fw-bold">
+                            Proceed to Seats <i class="fa-solid fa-chevron-right ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

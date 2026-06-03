@@ -1,0 +1,190 @@
+@model IEnumerable<WebApplication11.Models.Offer>
+@using System.Text.Encodings.Web;
+@{
+    ViewData["Title"] = "Manage Offers";
+}
+
+<div class="dash-container">
+    <partial name="_AdminSidebar" />
+
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Promotions & Deals</h2>
+                <small class="text-muted">Manage seasonal discounts and promotional banners.</small>
+            </div>
+            <button class="btn btn-airline" data-bs-toggle="modal" data-bs-target="#createOfferModal"><i class="fa-solid fa-plus me-2"></i> Create Offer</button>
+        </header>
+
+        <div class="dash-card-main">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr class="small text-uppercase text-muted">
+                            <th class="ps-4">Offer Details</th>
+                            <th>Value</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var offer in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        @if (!string.IsNullOrEmpty(offer.ImageUrl))
+                                        {
+                                            <img src="@offer.ImageUrl" style="width: 50px; height: 50px; object-fit: cover;" class="rounded me-3 shadow-sm border" />
+                                        }
+                                        else
+                                        {
+                                            <div class="rounded me-3 d-flex align-items-center justify-content-center bg-light border" style="width: 50px; height: 50px;">
+                                                <i class="fa-solid fa-gift text-muted"></i>
+                                            </div>
+                                        }
+                                        <div>
+                                            <div class="fw-bold">@offer.Title</div>
+                                            <div class="small text-muted" style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@offer.Description</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge bg-success-light text-success border border-success px-3">@offer.DiscountPercentage% OFF</span></td>
+                                <td>
+                                    @if (offer.IsActive)
+                                    {
+                                        <span class="badge bg-primary rounded-pill">Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary rounded-pill">Inactive</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <button type="button" class="btn btn-sm btn-white border shadow-sm" 
+                                                onclick="openEditModal('@offer.Id', '@JavaScriptEncoder.Default.Encode(offer.Title)', '@JavaScriptEncoder.Default.Encode(offer.Description)', '@offer.DiscountPercentage')">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+
+                                        <form asp-action="ToggleOffer" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@offer.Id" />
+                                            <button type="submit" class="btn btn-sm @(offer.IsActive ? "btn-warning" : "btn-success") shadow-sm">
+                                                <i class="fa-solid @(offer.IsActive ? "fa-eye-slash" : "fa-eye")"></i>
+                                            </button>
+                                        </form>
+                                        
+                                        <form asp-action="DeleteOffer" method="post" onsubmit="return confirm('Delete this offer?');" class="d-inline">
+                                            <input type="hidden" name="id" value="@offer.Id" />
+                                            <button type="submit" class="btn btn-sm btn-danger shadow-sm"><i class="fa-solid fa-trash"></i></button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Modal for Create Offer -->
+<div class="modal fade" id="createOfferModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white p-4">
+                <h5 class="modal-title brand-font fw-bold">Initialize New Offer</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="CreateOffer" method="post" enctype="multipart/form-data">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Offer Title</label>
+                        <input name="Title" class="form-control" required placeholder="Summer Flash Sale" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Description</label>
+                        <textarea name="Description" class="form-control" required rows="3" placeholder="Details about this promotion..."></textarea>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-bold small">Discount (%)</label>
+                            <input type="number" name="DiscountPercentage" class="form-control" required min="1" max="100" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-bold small">Banner Status</label>
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" name="IsActive" value="true" checked>
+                                <label class="form-check-label small">Live</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Banner Image (Cloudinary)</label>
+                        <input type="file" name="ImageFile" class="form-control shadow-none" accept="image/*" />
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0 p-3">
+                    <button type="button" class="btn btn-link text-dark text-decoration-none" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-airline px-4">Publish Offer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Edit Offer -->
+<div class="modal fade" id="editOfferModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-airline text-white p-4">
+                <h5 class="modal-title brand-font fw-bold">Edit Offer Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="UpdateOffer" method="post" enctype="multipart/form-data">
+                <input type="hidden" id="edit-id" name="Id" />
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Title</label>
+                        <input id="edit-title" name="Title" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Description</label>
+                        <textarea id="edit-description" name="Description" class="form-control" required rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Discount (%)</label>
+                        <input id="edit-discount" type="number" name="DiscountPercentage" class="form-control" required min="1" max="100" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Replace Image (Optional)</label>
+                        <input type="file" name="ImageFile" class="form-control" accept="image/*" />
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0 p-3">
+                    <button type="button" class="btn btn-link text-dark text-decoration-none" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-airline px-4">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openEditModal(id, title, desc, discount) {
+            function decodeHtml(html) {
+                var txt = document.createElement("textarea");
+                txt.innerHTML = html;
+                return txt.value;
+            }
+            document.getElementById('edit-id').value = id;
+            document.getElementById('edit-title').value = decodeHtml(title);
+            document.getElementById('edit-description').value = decodeHtml(desc);
+            document.getElementById('edit-discount').value = discount;
+            var editModal = new bootstrap.Modal(document.getElementById('editOfferModal'));
+            editModal.show();
+        }
+    </script>
+}

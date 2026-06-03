@@ -1,0 +1,60 @@
+@model IEnumerable<WebApplication11.Models.Offer>
+
+@{
+    ViewData["Title"] = "Special Offers - SkyLux";
+}
+
+<div class="inner-hero-section" style="background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2070&auto=format&fit=crop') no-repeat center center; background-size: cover;">
+    <div class="container">
+        <h1 class="text-white fw-bold display-4 brand-font">Exclusive Travel Offers</h1>
+        <p class="text-white-50 fs-5 mb-0">Fly for less and experience world-class hospitality on our global network.</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    @if (Model == null || !Model.Any())
+    {
+        <div class="search-alert alert alert-info text-center shadow-sm py-5">
+            <i class="fa-solid fa-tags fs-2 text-primary mb-3"></i>
+            <h4 class="fw-bold">No Promotions Currently Active</h4>
+            <p class="text-muted mb-4">We are preparing new, exciting promotions for you. Please check back soon or browse our schedule.</p>
+            <a asp-controller="Home" asp-action="FlightList" class="btn btn-airline px-4">Browse Flights</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var offer in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 premium-card p-0 overflow-hidden border-0 shadow-sm destination-card" style="height: 420px !important;">
+                        
+                        <!-- Image Area with Zoom Hover Effect (destination-card style) -->
+                        <div class="dest-bg" style="background-image: url('@(string.IsNullOrEmpty(offer.ImageUrl) ? "https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?q=80&w=2069&auto=format&fit=crop" : offer.ImageUrl)');"></div>
+                        <div class="dest-overlay" style="background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.3) 100%);"></div>
+                        
+                        <!-- Offer Ribbon -->
+                        <div class="position-absolute" style="top: 15px; right: 15px; z-index: 5;">
+                            <span class="badge shadow" style="background: var(--emirates-gold); color: #000; font-size: 1rem; padding: 0.5rem 1rem; font-weight: 700;">
+                                <i class="fa-solid fa-tag me-1"></i> @offer.DiscountPercentage% OFF
+                            </span>
+                        </div>
+                        
+                        <!-- Content Area -->
+                        <div class="dest-content p-4 d-flex flex-column justify-content-end h-100">
+                            <span class="text-warning text-uppercase fw-bold mb-1" style="font-size: 0.75rem; letter-spacing: 1px;">Limited Time Offer</span>
+                            <h3 class="brand-font fw-bold mb-2 text-white" style="font-size: 1.5rem;">@offer.Title</h3>
+                            <p class="text-white-50 small mb-4 line-clamp" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">@offer.Description</p>
+                            
+                            <div class="mt-auto">
+                                <a asp-controller="Home" asp-action="FlightList" class="btn btn-dest w-100 py-2.5 fw-bold text-center">
+                                    Book Flights Now <i class="fa-solid fa-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

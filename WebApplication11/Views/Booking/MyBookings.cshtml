@@ -1,0 +1,174 @@
+@model IEnumerable<WebApplication11.Models.Booking>
+@{
+    ViewData["Title"] = "My Bookings - SkyLux";
+}
+
+<div class="inner-hero-section" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=1974&auto=format&fit=crop') no-repeat center center; background-size: cover;">
+    <div class="container">
+        <h1 class="text-white fw-bold display-4 brand-font">Manage Bookings</h1>
+        <p class="text-white-50 fs-5 mb-0">View upcoming schedules, check-in, or review past travel history.</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <h2 class="brand-font fw-bold mb-0 text-dark">My Flight Bookings</h2>
+        <a asp-controller="Home" asp-action="FlightList" class="btn btn-airline">
+            <i class="fa-solid fa-plane-up me-2"></i>Book New Flight
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success border-0 shadow-sm mb-4">
+            <i class="fa-solid fa-circle-check me-2"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @{
+        var upcoming = Model.Where(b => b.Flight.DepartureTime >= DateTime.Now).OrderBy(b => b.Flight.DepartureTime);
+        var history = Model.Where(b => b.Flight.DepartureTime < DateTime.Now).OrderByDescending(b => b.Flight.DepartureTime);
+    }
+
+    <!-- Tab Pill Navigation -->
+    <ul class="nav nav-pills gap-2 mb-4" id="bookingTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active px-4 py-2.5 fw-bold border" id="upcoming-tab" data-bs-toggle="pill" data-bs-target="#upcoming" type="button" role="tab" style="border-radius: 6px; transition: all 0.25s;">
+                Upcoming Trips <span class="badge ms-2 bg-light text-dark">@upcoming.Count()</span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link px-4 py-2.5 fw-bold border text-muted" id="history-tab" data-bs-toggle="pill" data-bs-target="#history" type="button" role="tab" style="border-radius: 6px; transition: all 0.25s;">
+                Past History <span class="badge ms-2 bg-secondary text-white">@history.Count()</span>
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="bookingTabsContent">
+        <!-- Upcoming Trips -->
+        <div class="tab-pane fade show active" id="upcoming" role="tabpanel">
+            @if (!upcoming.Any())
+            {
+                <div class="text-center py-5 bg-white rounded shadow-sm border p-4">
+                    <i class="fa-solid fa-calendar-xmark fa-3x text-muted mb-3 d-block"></i>
+                    <h5 class="fw-bold">No upcoming journeys</h5>
+                    <p class="text-muted mb-4">You have no upcoming flight bookings scheduled. Ready to fly?</p>
+                    <a asp-controller="Home" asp-action="FlightList" class="btn btn-airline-outline px-4">Browse Available Flights</a>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive-card">
+                    <table class="table table-hover align-middle bg-white shadow-sm rounded overflow-hidden border">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="py-3 px-4">Flight</th>
+                                <th class="py-3">Route</th>
+                                <th class="py-3">Departure</th>
+                                <th class="py-3">Seats</th>
+                                <th class="py-3">Total Amount</th>
+                                <th class="py-3">Status</th>
+                                <th class="py-3 px-4 text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var booking in upcoming)
+                            {
+                                <tr>
+                                    <td class="py-3 px-4" data-label="Flight">
+                                        <div class="fw-bold fs-5 text-dark">@booking.Flight.FlightNumber</div>
+                                        <small class="text-muted">PNR: <span class="text-body fw-bold">@booking.PNR</span></small>
+                                    </td>
+                                    <td data-label="Route">
+                                        <div class="fw-semibold text-dark">@booking.Flight.DepartureCity <i class="fa-solid fa-arrow-right text-muted mx-2"></i> @booking.Flight.ArrivalCity</div>
+                                    </td>
+                                    <td data-label="Departure">
+                                        <div class="fw-bold text-dark">@booking.Flight.DepartureTime.ToString("dd MMM yyyy")</div>
+                                        <small class="text-muted">@booking.Flight.DepartureTime.ToString("hh:mm tt")</small>
+                                    </td>
+                                    <td data-label="Seats">
+                                        <span class="badge bg-light text-dark border px-2 py-1.5 fw-bold">@booking.SeatsBooked Seat(s) (@booking.SeatNumbers)</span>
+                                    </td>
+                                    <td class="fw-bold text-success" data-label="Total Amount">$@booking.TotalAmount</td>
+                                    <td data-label="Status">
+                                        <span class="badge @(booking.Status == "Confirmed" ? "bg-success" : "bg-danger") px-2 py-1.5">
+                                            @booking.Status
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-4 text-end" data-label="Action">
+                                        @if (booking.Status == "Confirmed")
+                                        {
+                                            <form asp-action="CancelBooking" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to cancel this booking?')">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@booking.Id" />
+                                                <button type="submit" class="btn btn-sm btn-outline-danger px-3 py-1.5 fw-bold" style="border-radius: 4px;">
+                                                    <i class="fa-solid fa-ban me-1"></i> Cancel
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">—</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <!-- Past History -->
+        <div class="tab-pane fade" id="history" role="tabpanel">
+            @if (!history.Any())
+            {
+                <div class="text-center py-5 bg-white rounded shadow-sm border p-4">
+                    <p class="text-muted mb-0">No past travel history recorded on this account.</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive-card">
+                    <table class="table table-hover align-middle bg-white shadow-sm rounded overflow-hidden border opacity-75">
+                        <thead class="table-secondary">
+                            <tr>
+                                <th class="py-3 px-4">Flight</th>
+                                <th class="py-3">Route</th>
+                                <th class="py-3">Date</th>
+                                <th class="py-3">Seats</th>
+                                <th class="py-3">Total Amount</th>
+                                <th class="py-3">PNR</th>
+                                <th class="py-3 px-4">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var booking in history)
+                            {
+                                <tr class="text-muted">
+                                    <td class="py-3 px-4" data-label="Flight">
+                                        <div class="fw-bold">@booking.Flight.FlightNumber</div>
+                                    </td>
+                                    <td data-label="Route">
+                                        <div>@booking.Flight.DepartureCity to @booking.Flight.ArrivalCity</div>
+                                    </td>
+                                    <td data-label="Date">
+                                        <div>@booking.Flight.DepartureTime.ToString("dd MMM yyyy")</div>
+                                    </td>
+                                    <td data-label="Seats">
+                                        <span>@booking.SeatsBooked Seat(s) (@booking.SeatNumbers)</span>
+                                    </td>
+                                    <td data-label="Total Amount">$@booking.TotalAmount</td>
+                                    <td class="font-monospace" data-label="PNR">@booking.PNR</td>
+                                    <td class="py-3 px-4" data-label="Status">
+                                        <span class="badge bg-secondary px-2 py-1.5">Completed</span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

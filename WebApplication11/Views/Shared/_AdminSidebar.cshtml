@@ -1,0 +1,42 @@
+<aside class="dash-sidebar">
+    <div class="d-flex justify-content-between align-items-center mb-5 px-2">
+        <h3 class="brand-font fw-bold mb-0" style="color: var(--dash-accent)">SkyLux</h3>
+        <button type="button" class="btn-close close-sidebar-btn d-lg-none" aria-label="Close"></button>
+    </div>
+    
+    <nav>
+        <a href="/Admin/Dashboard" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+            <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+        <a href="/Admin/ViewBookings" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "ViewBookings" ? "active" : "")">
+            <i class="fa-solid fa-ticket"></i> Bookings
+        </a>
+        <a href="/Admin/ManageFlights" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "ManageFlights" ? "active" : "")">
+            <i class="fa-solid fa-calendar-alt"></i> Schedule
+        </a>
+        <a href="/Admin/Payments" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Payments" ? "active" : "")">
+            <i class="fa-solid fa-credit-card"></i> Payments
+        </a>
+        <a href="/Admin/ManageOffers" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "ManageOffers" ? "active" : "")">
+            <i class="fa-solid fa-tags"></i> Deals
+        </a>
+        <a href="/Admin/ManageHeroImages" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "ManageHeroImages" ? "active" : "")">
+            <i class="fa-solid fa-images"></i> Hero Backgrounds
+        </a>
+        <a href="/Admin/ManageUsers" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "ManageUsers" ? "active" : "")">
+            <i class="fa-solid fa-users-gear"></i> Manage Users
+        </a>
+        <a href="javascript:void(0)" onclick="toggleDarkMode()" class="dash-nav-item mt-4 border-top pt-3">
+            <i class="fa-solid fa-moon text-primary"></i> <b>Dark Mode Toggle</b>
+        </a>
+    </nav>
+
+    <div class="mt-auto pt-4 border-top">
+        <form action="/Account/Logout" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="dash-nav-item border-0 bg-transparent w-100 text-danger" style="margin-left: -5px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </button>
+        </form>
+    </div>
+</aside>

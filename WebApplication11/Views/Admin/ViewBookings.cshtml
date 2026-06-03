@@ -1,0 +1,60 @@
+@model IEnumerable<WebApplication11.Models.Booking>
+@{
+    ViewData["Title"] = "All Bookings";
+}
+
+<div class="dash-container">
+    <partial name="_AdminSidebar" />
+
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Master Bookings</h2>
+                <small class="text-muted">Overview of all confirmed passenger reservations.</small>
+            </div>
+        </header>
+
+        <div class="dash-card-main p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle datatable">
+                    <thead class="bg-light">
+                        <tr class="small text-uppercase text-muted">
+                            <th class="ps-4">Ticket</th>
+                            <th>Passenger</th>
+                            <th>Flight Details</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th class="text-end pe-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var booking in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-bold text-airline">#@booking.PNR</div>
+                                    <div class="small">Seat: @booking.SeatNumbers</div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@booking.User?.Name</div>
+                                    <div class="small text-muted">@booking.User?.Email</div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@booking.Flight?.FlightNumber</div>
+                                    <div class="small">@booking.Flight?.DepartureCity <i class="fa-solid fa-arrow-right mx-1 opacity-50"></i> @booking.Flight?.ArrivalCity</div>
+                                </td>
+                                <td>@booking.BookingDate.ToString("dd MMM yyyy")</td>
+                                <td class="fw-bold">$@booking.TotalAmount.ToString("N2")</td>
+                                <td class="text-end pe-4">
+                                    <span class="badge @(booking.Status == "Confirmed" ? "bg-success" : (booking.Status == "Checked-In" ? "bg-primary" : "bg-warning")) px-3 py-2 rounded-pill shadow-sm" style="font-size: 0.7rem;">
+                                        @booking.Status.ToUpper()
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>

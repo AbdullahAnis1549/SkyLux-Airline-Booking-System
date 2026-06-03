@@ -1,0 +1,68 @@
+@model IEnumerable<WebApplication11.Models.HeroImage>
+@{
+    ViewData["Title"] = "Hero Carousel Management";
+}
+
+<div class="dash-container">
+    <partial name="_AdminSidebar" />
+
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Hero Backgrounds</h2>
+                <small class="text-muted">Manage the scrolling images for the home page hero section.</small>
+            </div>
+            <button class="btn btn-airline" data-bs-toggle="modal" data-bs-target="#addImageModal"><i class="fa-solid fa-plus me-2"></i> Add Image</button>
+        </header>
+
+        <div class="row g-4">
+            @foreach (var image in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="@image.ImageUrl" class="card-img-top" style="height: 200px; object-fit: cover; border-radius: 8px 8px 0 0;">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <span class="small text-muted">Added: @image.CreatedAt.ToString("dd MMM yyyy")</span>
+                            <form asp-action="DeleteHeroImage" method="post" onsubmit="return confirm('Remove this image from carousel?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@image.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (!Model.Any())
+            {
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted">No custom images added. System is using default assets.</p>
+                </div>
+            }
+        </div>
+    </main>
+</div>
+
+<!-- Modal for Add Image -->
+<div class="modal fade" id="addImageModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title brand-font">Upload New Hero Image</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="CreateHeroImage" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Select Image (Landscape recommended)</label>
+                        <input type="file" name="ImageFile" class="form-control shadow-none" accept="image/*" required />
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0">
+                    <button type="button" class="btn btn-link text-dark text-decoration-none" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-airline px-4">Upload to Gallery</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,414 @@
+@model WebApplication11.Models.ViewModels.FlightSearchViewModel
+@{
+    ViewData["Title"] = "Find Your Flight";
+    var today = DateTime.Today.ToString("yyyy-MM-dd");
+}
+
+<section class="hero-section">
+    <div class="hero-carousel" id="heroCarousel">
+        @if (Model.HeroImages != null && Model.HeroImages.Any())
+        {
+            @for (int i = 0; i < Model.HeroImages.Count; i++)
+            {
+                <div class="carousel-item-bg @(i == 0 ? "active" : "")"
+                     style="background-image: url('@Model.HeroImages[i].ImageUrl');"
+                     data-index="@i"></div>
+            }
+        }
+        else
+        {
+            <div class="carousel-item-bg active"
+                 style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109c05?q=80&w=2074&auto=format&fit=crop');"></div>
+        }
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    @if (Model.HeroImages != null && Model.HeroImages.Count > 1)
+    {
+        <div class="hero-carousel-dots" id="heroDots">
+            @for (int i = 0; i < Model.HeroImages.Count; i++)
+            {
+                <button type="button" class="dot @(i == 0 ? "active" : "")" data-index="@i" aria-label="Slide @(i + 1)"></button>
+            }
+        </div>
+    }
+
+    <div class="container hero-container">
+        <div class="row align-items-center g-4 g-xl-5">
+            <div class="col-lg-5 hero-text">
+                <div class="hero-eyebrow">SkyLux Airlines</div>
+                <h1>Hello <span class="hero-accent">tomorrow</span>_</h1>
+                <p>Experience the new standard of global travel with SkyLux. Book your next journey discovering the world in ultimate comfort.</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <strong>150+</strong>
+                        <span>Destinations</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>4.9</strong>
+                        <span>Guest Rating</span>
+                    </div>
+                    <div class="hero-stat">
+                        <strong>24/7</strong>
+                        <span>Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="glass-panel booking-widget" id="flight-search-form">
+                    <div class="widget-header">
+                        <h3 class="brand-font fw-bold">Book a Flight</h3>
+                        <span class="widget-badge">Best fares</span>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model?.SearchError))
+                    {
+                        <div class="alert alert-danger search-alert py-2 px-3 mb-3" role="alert">
+                            <i class="fa-solid fa-circle-exclamation me-2"></i>@Model.SearchError
+                        </div>
+                    }
+
+                    <form asp-controller="Home" asp-action="Index" method="get" id="flightSearchForm" novalidate>
+                        <input type="hidden" name="search" value="1" />
+
+                        <div class="trip-type-toggle" role="radiogroup" aria-label="Trip type">
+                            <input type="radio" name="tripType" id="returnTrip" value="return" checked>
+                            <label for="returnTrip">Return</label>
+                            <input type="radio" name="tripType" id="oneWay" value="oneWay">
+                            <label for="oneWay">One way</label>
+                        </div>
+
+                        <div class="airport-field-group mb-3">
+                            <div class="form-floating mb-3" id="departureGroup">
+                                <input type="text" class="form-control" id="departure" name="fromCity"
+                                       placeholder="Departure airport" value="@Model?.FromCity"
+                                       autocomplete="off" required minlength="2" maxlength="80">
+                                <label for="departure"><i class="fa-solid fa-plane-departure me-2"></i>Departure Airport</label>
+                                <div class="invalid-feedback">Please enter a valid departure city or airport.</div>
+                            </div>
+
+                            <button type="button" class="swap-airports" id="swapAirports" aria-label="Swap airports">
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                            </button>
+
+                            <div class="form-floating" id="arrivalGroup">
+                                <input type="text" class="form-control" id="arrival" name="toCity"
+                                       placeholder="Arrival airport" value="@Model?.ToCity"
+                                       autocomplete="off" required minlength="2" maxlength="80">
+                                <label for="arrival"><i class="fa-solid fa-plane-arrival me-2"></i>Arrival Airport</label>
+                                <div class="invalid-feedback">Please enter a valid arrival city or airport.</div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-2">
+                            <div class="col-sm-6 date-field" id="departDateGroup">
+                                <div class="form-floating">
+                                    <input type="date" class="form-control" id="departDate" name="departureDate"
+                                           value='@Model?.DepartureDate?.ToString("yyyy-MM-dd")'
+                                           min="@today" required>
+                                    <label for="departDate"><i class="fa-regular fa-calendar me-2"></i>Depart</label>
+                                </div>
+                                <div class="invalid-feedback">Departure date cannot be in the past.</div>
+                            </div>
+                            <div class="col-sm-6 date-field return-date-field" id="returnDateGroup">
+                                <div class="form-floating">
+                                    <input type="date" class="form-control" id="returnDate" name="returnDate"
+                                           min="@today">
+                                    <label for="returnDate"><i class="fa-regular fa-calendar me-2"></i>Return</label>
+                                </div>
+                                <div class="invalid-feedback">Return date must be on or after departure.</div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-airline btn-search-flights">
+                            Search Flights <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+        <span>Explore</span>
+        <i class="fa-solid fa-chevron-down"></i>
+    </div>
+</section>
+
+<section class="destinations-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-eyebrow mb-2">Where to next?</p>
+            <h2 class="fw-bold brand-font">Featured Destinations</h2>
+            <p class="text-muted mt-2">Explore popular routes with exclusive fares this week.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="destination-card">
+                    <div class="dest-bg" style="background-image: url('https://images.unsplash.com/photo-1496442226666-8d0d0e62e956?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <span class="dest-price">From $499 return</span>
+                        <h4 class="brand-font fw-bold">New York</h4>
+                        <a href="#flight-search-form" class="btn-dest" data-dest="New York">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="destination-card">
+                    <div class="dest-bg" style="background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <span class="dest-price">From $599 return</span>
+                        <h4 class="brand-font fw-bold">London</h4>
+                        <a href="#flight-search-form" class="btn-dest" data-dest="London">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="destination-card">
+                    <div class="dest-bg" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="dest-overlay"></div>
+                    <div class="dest-content">
+                        <span class="dest-price">From $699 return</span>
+                        <h4 class="brand-font fw-bold">Dubai</h4>
+                        <a href="#flight-search-form" class="btn-dest" data-dest="Dubai">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if ((!string.IsNullOrEmpty(Model?.FromCity) || !string.IsNullOrEmpty(Model?.ToCity) || Model?.DepartureDate != null) && string.IsNullOrEmpty(Model?.SearchError))
+{
+    <section class="search-results-section" id="search-results">
+        <div class="container">
+            <h2 class="mb-4 brand-font fw-bold">Search Results</h2>
+
+            @if (Model.Flights != null && Model.Flights.Any())
+            {
+                <div class="row g-4">
+                    @foreach (var flight in Model.Flights)
+                    {
+                        <div class="col-12">
+                            <div class="card border-0 shadow-sm airline-card">
+                                <div class="card-body p-4">
+                                    <div class="row align-items-center g-3">
+                                        <div class="col-md-2">
+                                            <p class="text-muted mb-1 small text-uppercase">Flight</p>
+                                            <h5 class="mb-0 fw-bold">@flight.FlightNumber</h5>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <div class="flight-route-line mb-2">
+                                                <span class="route-dot"></span>
+                                                <div class="route-bar"><i class="fa-solid fa-plane"></i></div>
+                                                <span class="route-dot"></span>
+                                            </div>
+                                            <h6 class="mb-1 fw-semibold">@flight.DepartureCity <span class="text-muted fw-normal">to</span> @flight.ArrivalCity</h6>
+                                            <small class="text-muted">@flight.DepartureTime.ToString("dd MMM yyyy, hh:mm tt") — @flight.ArrivalTime.ToString("dd MMM yyyy, hh:mm tt")</small>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <p class="text-muted mb-1 small text-uppercase">From</p>
+                                            <h5 class="mb-0 fw-bold" style="color: var(--emirates-red);">$@flight.Price</h5>
+                                        </div>
+                                        <div class="col-md-3 text-md-end">
+                                            <a asp-controller="Home" asp-action="FlightDetails" asp-route-id="@flight.Id" class="btn btn-airline px-4">View Details</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning border-0 shadow-sm">
+                    <i class="fa-solid fa-plane-slash me-2"></i>
+                    No flights found for your search. Try different cities or dates.
+                </div>
+            }
+        </div>
+    </section>
+}
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Hero carousel
+        const items = document.querySelectorAll('.carousel-item-bg');
+        const dots = document.querySelectorAll('.hero-carousel-dots .dot');
+        let current = 0;
+        let carouselTimer;
+
+        function goToSlide(index) {
+            if (!items.length) return;
+            items[current].classList.remove('active');
+            dots[current]?.classList.remove('active');
+            current = index;
+            items[current].classList.add('active');
+            dots[current]?.classList.add('active');
+        }
+
+        function startCarousel() {
+            if (items.length <= 1) return;
+            carouselTimer = setInterval(function () {
+                goToSlide((current + 1) % items.length);
+            }, 6000);
+        }
+
+        dots.forEach(function (dot) {
+            dot.addEventListener('click', function () {
+                clearInterval(carouselTimer);
+                goToSlide(parseInt(dot.dataset.index, 10));
+                startCarousel();
+            });
+        });
+
+        startCarousel();
+
+        // Scroll hint
+        document.querySelector('.hero-scroll-hint')?.addEventListener('click', function () {
+            document.querySelector('.destinations-section')?.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Trip type toggle
+        const returnTrip = document.getElementById('returnTrip');
+        const oneWay = document.getElementById('oneWay');
+        const returnDateGroup = document.getElementById('returnDateGroup');
+        const returnDateInput = document.getElementById('returnDate');
+
+        function updateTripType() {
+            const isReturn = returnTrip.checked;
+            returnDateGroup.classList.toggle('hidden-field', !isReturn);
+            returnDateInput.required = isReturn;
+            if (!isReturn) {
+                returnDateInput.value = '';
+                clearFieldError(returnDateGroup);
+            }
+        }
+
+        returnTrip.addEventListener('change', updateTripType);
+        oneWay.addEventListener('change', updateTripType);
+        updateTripType();
+
+        // Swap airports
+        document.getElementById('swapAirports')?.addEventListener('click', function () {
+            const dep = document.getElementById('departure');
+            const arr = document.getElementById('arrival');
+            const temp = dep.value;
+            dep.value = arr.value;
+            arr.value = temp;
+            clearFieldError(document.getElementById('departureGroup'));
+            clearFieldError(document.getElementById('arrivalGroup'));
+        });
+
+        // Min dates
+        const today = new Date().toISOString().split('T')[0];
+        const departDate = document.getElementById('departDate');
+        departDate.min = today;
+
+        departDate.addEventListener('change', function () {
+            returnDateInput.min = departDate.value || today;
+            if (returnDateInput.value && returnDateInput.value < departDate.value) {
+                returnDateInput.value = '';
+            }
+        });
+
+        function setFieldError(group, message) {
+            const input = group.querySelector('.form-control');
+            const feedback = group.querySelector('.invalid-feedback');
+            group.classList.add('is-invalid-group');
+            input?.classList.add('is-invalid');
+            if (feedback && message) feedback.textContent = message;
+        }
+
+        function clearFieldError(group) {
+            const input = group.querySelector('.form-control');
+            group.classList.remove('is-invalid-group');
+            input?.classList.remove('is-invalid');
+        }
+
+        function validateForm() {
+            let valid = true;
+            const fromCity = document.getElementById('departure').value.trim();
+            const toCity = document.getElementById('arrival').value.trim();
+            const depDate = departDate.value;
+            const retDate = returnDateInput.value;
+
+            ['departureGroup', 'arrivalGroup', 'departDateGroup', 'returnDateGroup'].forEach(function (id) {
+                clearFieldError(document.getElementById(id));
+            });
+
+            if (fromCity.length < 2) {
+                setFieldError(document.getElementById('departureGroup'), 'Please enter a valid departure city or airport.');
+                valid = false;
+            }
+
+            if (toCity.length < 2) {
+                setFieldError(document.getElementById('arrivalGroup'), 'Please enter a valid arrival city or airport.');
+                valid = false;
+            }
+
+            if (fromCity && toCity && fromCity.toLowerCase() === toCity.toLowerCase()) {
+                setFieldError(document.getElementById('arrivalGroup'), 'Departure and arrival cannot be the same.');
+                valid = false;
+            }
+
+            if (!depDate) {
+                setFieldError(document.getElementById('departDateGroup'), 'Please select a departure date.');
+                valid = false;
+            } else if (depDate < today) {
+                setFieldError(document.getElementById('departDateGroup'), 'Departure date cannot be in the past.');
+                valid = false;
+            }
+
+            if (returnTrip.checked) {
+                if (!retDate) {
+                    setFieldError(document.getElementById('returnDateGroup'), 'Please select a return date.');
+                    valid = false;
+                } else if (depDate && retDate < depDate) {
+                    setFieldError(document.getElementById('returnDateGroup'), 'Return date must be on or after departure.');
+                    valid = false;
+                }
+            }
+
+            return valid;
+        }
+
+        document.getElementById('flightSearchForm').addEventListener('submit', function (e) {
+            if (!validateForm()) {
+                e.preventDefault();
+                document.getElementById('flight-search-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+
+        // Clear errors on input
+        document.querySelectorAll('#flightSearchForm .form-control').forEach(function (input) {
+            input.addEventListener('input', function () {
+                const group = input.closest('.form-floating, .date-field');
+                if (group) clearFieldError(group);
+            });
+        });
+
+        // Destination quick-fill
+        document.querySelectorAll('.btn-dest[data-dest]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.getElementById('arrival').value = btn.dataset.dest;
+                document.getElementById('flight-search-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                document.getElementById('departure').focus();
+            });
+        });
+
+        // Scroll to search results
+        var searchResults = document.getElementById('search-results');
+        if (searchResults) {
+            searchResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+</script>
+}

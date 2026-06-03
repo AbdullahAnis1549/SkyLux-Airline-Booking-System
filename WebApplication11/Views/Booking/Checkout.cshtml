@@ -1,0 +1,115 @@
+@model WebApplication11.Models.Flight
+
+@{
+    ViewData["Title"] = "Checkout - SkyLux";
+}
+
+<div class="inner-hero-section">
+    <div class="container">
+        <h1 class="text-white fw-bold display-4 brand-font">Secure Payment</h1>
+        <p class="text-white-50 fs-5 mb-0">Review details and secure your flight tickets via Stripe.</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <!-- Step Indicator -->
+    <div class="booking-steps-bar">
+        <div class="step-node completed">
+            <div class="step-circle">1</div>
+            <div class="step-label">Select Seats</div>
+        </div>
+        <div class="step-node active">
+            <div class="step-circle">2</div>
+            <div class="step-label">Payment</div>
+        </div>
+        <div class="step-node">
+            <div class="step-circle">3</div>
+            <div class="step-label">Confirm</div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="row g-4">
+                <!-- Summary Card -->
+                <div class="col-md-6">
+                    <div class="card boarding-pass-card shadow h-100">
+                        <div class="boarding-pass-header py-3">
+                            <span class="fw-bold"><i class="fa-solid fa-plane-departure text-warning me-2"></i>Flight Ticket Summary</span>
+                        </div>
+                        <div class="boarding-pass-body d-flex flex-column justify-content-between h-100 py-4">
+                            <div>
+                                <div class="row align-items-center mb-4">
+                                    <div class="col-5">
+                                        <h5 class="fw-bold mb-0 text-dark">@Model.DepartureCity.Substring(0, Math.Min(3, Model.DepartureCity.Length)).ToUpper()</h5>
+                                        <small class="text-muted">@Model.DepartureCity</small>
+                                    </div>
+                                    <div class="col-2 text-center">
+                                        <i class="fa-solid fa-arrow-right text-warning"></i>
+                                    </div>
+                                    <div class="col-5 text-end">
+                                        <h5 class="fw-bold mb-0 text-dark">@Model.ArrivalCity.Substring(0, Math.Min(3, Model.ArrivalCity.Length)).ToUpper()</h5>
+                                        <small class="text-muted">@Model.ArrivalCity</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <small class="text-muted text-uppercase fw-bold d-block" style="font-size:0.7rem;">Flight / Schedule</small>
+                                    <span class="fw-semibold text-dark">@Model.FlightNumber | @Model.DepartureTime.ToString("f")</span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <small class="text-muted text-uppercase fw-bold d-block" style="font-size:0.7rem;">Assigned Seats</small>
+                                    <span class="badge bg-light text-dark border px-2 py-1.5 fw-bold" style="font-size:0.85rem; letter-spacing: 0.5px;">@ViewBag.SelectedSeats</span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <small class="text-muted text-uppercase fw-bold d-block" style="font-size:0.7rem;">Total Passengers</small>
+                                    <span class="fw-semibold text-dark">@ViewBag.SeatsCount Person(s)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="border-top pt-3 mt-4 d-flex justify-content-between align-items-end">
+                                <div>
+                                    <small class="text-muted text-uppercase fw-bold d-block" style="font-size:0.7rem;">Ticket Fare Total</small>
+                                    <h2 class="fw-bold text-danger mb-0" style="font-family: 'Inter', sans-serif;">$@ViewBag.TotalAmount</h2>
+                                </div>
+                                <span class="text-success small fw-semibold"><i class="fa-solid fa-circle-check me-1"></i>Secure checkout</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Redirect Action -->
+                <div class="col-md-6">
+                    <div class="premium-card shadow h-100 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="brand-font fw-bold border-bottom pb-2 mb-3"><i class="fa-solid fa-lock text-muted me-2"></i>Payment Gateway</h4>
+                            <p class="text-muted small mb-4">You will be redirected to Stripe's secure payment page to complete your transactions. SkyLux Airlines does not store card credentials.</p>
+                            
+                            <div class="bg-light p-4 rounded text-center border mb-4">
+                                <span class="small text-muted fw-bold text-uppercase d-block mb-3" style="letter-spacing:0.5px;">We Accept</span>
+                                <div class="d-flex justify-content-center gap-4">
+                                    <div class="bg-white p-2 rounded shadow-sm border" style="width: 55px;"><i class="fa-brands fa-cc-visa fa-2x text-primary"></i></div>
+                                    <div class="bg-white p-2 rounded shadow-sm border" style="width: 55px;"><i class="fa-brands fa-cc-mastercard fa-2x text-danger"></i></div>
+                                    <div class="bg-white p-2 rounded shadow-sm border" style="width: 55px;"><i class="fa-brands fa-cc-amex fa-2x text-info"></i></div>
+                                    <div class="bg-white p-2 rounded shadow-sm border" style="width: 55px;"><i class="fa-brands fa-cc-stripe fa-2x text-primary"></i></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form asp-action="CreateCheckoutSession" method="post" class="mt-auto">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="flightId" value="@Model.Id" />
+                            <input type="hidden" name="selectedSeats" value="@ViewBag.SelectedSeats" />
+                            
+                            <button type="submit" class="btn btn-airline w-100 py-3 fw-bold btn-lg">
+                                Pay $@ViewBag.TotalAmount via Stripe <i class="fa-solid fa-arrow-right ms-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

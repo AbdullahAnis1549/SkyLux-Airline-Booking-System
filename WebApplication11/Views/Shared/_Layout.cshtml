@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>@ViewData["Title"] - SkyLux Airline</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- FontAwesome & DataTables for professional tables -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <script>
+        // Apply theme immediately to prevent flash
+        const theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+    </script>
+</head>
+    @{
+        var isLoggedIn = !string.IsNullOrEmpty(Context.Session.GetString("UserId"));
+        var userRole = Context.Session.GetString("UserRole") ?? "user";
+        var isAdmin = userRole.Equals("admin", StringComparison.OrdinalIgnoreCase);
+        var isStaff = userRole.Equals("staff", StringComparison.OrdinalIgnoreCase);
+        var isAuthorizedStaff = isAdmin || isStaff;
+        var userName = Context.Session.GetString("UserName") ?? "Guest";
+        
+        var currentPath = Context.Request.Path.ToString().ToLower();
+        bool isPortalPage = currentPath.StartsWith("/admin") || currentPath.StartsWith("/staff");
+        bool isHomePage = currentPath == "/" || currentPath == "/home" || currentPath == "/home/index";
+    }
+
+<body class="@(isHomePage && !isPortalPage ? "home-page" : (isPortalPage ? "portal-page" : "inner-page"))">
+    @if (isPortalPage)
+    {
+        <button class="sidebar-toggle-btn d-lg-none" type="button" aria-label="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    }
+    @if (!isPortalPage)
+    {
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark airline-nav" id="mainNavbar">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-plane-tail me-2" style="color: var(--emirates-gold);"></i>
+                    SkyLux <span>Airlines</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-center">
+                    <ul class="navbar-nav mx-auto">
+                        @if (!isAuthorizedStaff)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="FlightList">Book a flight</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Offers">Offers</a>
+                            </li>
+                        }
+                        @if (isLoggedIn)
+                        {
+                            @if (!isAuthorizedStaff)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-controller="Booking" asp-action="MyBookings">Manage Bookings</a>
+                                </li>
+                            }
+                        }
+                        @if (isLoggedIn && isAdmin)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Dashboard">Admin Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="ManageFlights">Manage Flights</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="ViewBookings">View Bookings</a>
+                            </li>
+                             <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="ManageOffers">Manage Offers</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="ManageUsers">Manage Users</a>
+                            </li>
+                        }
+                        @if (isLoggedIn && isAuthorizedStaff)
+                        {
+                             <li class="nav-item">
+                                <a class="nav-link text-warning fw-bold" asp-controller="Staff" asp-action="Dashboard"><i class="fa-solid fa-clipboard-check me-1"></i> Staff Portal</a>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (!isLoggedIn)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">Log in</a>
+                            </li>
+                            <li class="nav-item ms-2">
+                                <a class="btn btn-airline px-4" asp-controller="Account" asp-action="Register">Join Now</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item dropdown ms-3">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center p-0" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    @{
+                                        var imageUrl = Context.Session.GetString("UserImageUrl");
+                                    }
+                                    @if (!string.IsNullOrEmpty(imageUrl))
+                                    {
+                                        <div class="profile-image-circle" style="background-image: url('@imageUrl');"></div>
+                                    }
+                                    else
+                                    {
+                                        <div class="profile-image-circle d-flex align-items-center justify-content-center bg-secondary">
+                                            <i class="fa-solid fa-user text-white"></i>
+                                        </div>
+                                    }
+                                    <span class="ms-2 d-none d-sm-inline">@userName</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="profileDropdown">
+                                    <li class="px-3 py-2 border-bottom">
+                                        <p class="mb-0 small text-muted text-uppercase fw-bold">My Account</p>
+                                        <p class="mb-0 fw-bold">@userName</p>
+                                    </li>
+                                    <li><a class="dropdown-item py-2" asp-controller="Account" asp-action="Profile"><i class="fa-solid fa-user-gear me-2 text-warning"></i> My Profile</a></li>
+                                    <li><a class="dropdown-item py-2" asp-controller="Booking" asp-action="MyBookings"><i class="fa-solid fa-ticket me-2 text-primary"></i> My Bookings</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post" class="px-3 pb-1">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-danger btn-sm w-100 mt-1">
+                                                <i class="fa-solid fa-right-from-bracket me-2"></i> Log out
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    }
+    
+    <main role="main">
+        @if (TempData["SuccessMessage"] != null || TempData["ErrorMessage"] != null)
+        {
+            <div class="container mt-3">
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                        <i class="fa-solid fa-circle-check me-2"></i> @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                        <i class="fa-solid fa-circle-exclamation me-2"></i> @TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer mt-auto">
+        <div class="container text-center">
+            <p class="mb-2">
+                <i class="fa-solid fa-plane-tail me-1"></i> SkyLux Airlines &copy; 2026. All rights reserved.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#">Privacy Policy</a>
+                <span class="text-white opacity-25">|</span>
+                <a href="#">Terms and Conditions</a>
+                <span class="text-white opacity-25">|</span>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Initialize Datatables
+            $('.datatable').DataTable({
+                "pageLength": 10,
+                "ordering": true,
+                "responsive": true,
+                "language": {
+                    "search": "Filter records:",
+                    "paginate": {
+                        "next": "Next",
+                        "previous": "Prev"
+                    }
+                }
+            });
+
+            // Apply theme on load only if on portal
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const currentPath = window.location.pathname.toLowerCase();
+            const isPortal = currentPath.startsWith('/admin') || currentPath.startsWith('/staff');
+
+            if (isPortal && savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                 document.documentElement.removeAttribute('data-theme');
+            }
+        });
+
+        function toggleDarkMode() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            // Only apply attribute if we are on a portal page
+            const currentPath = window.location.pathname.toLowerCase();
+            const isPortal = currentPath.startsWith('/admin') || currentPath.startsWith('/staff');
+            
+            if (isPortal) {
+                document.documentElement.setAttribute('data-theme', newTheme);
+            }
+            localStorage.setItem('theme', newTheme);
+        }
+    </script>
+    @if (isHomePage && !isPortalPage)
+    {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var navbar = document.getElementById('mainNavbar');
+            if (!navbar) return;
+
+            function onScroll() {
+                if (window.scrollY > 60) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        });
+    </script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

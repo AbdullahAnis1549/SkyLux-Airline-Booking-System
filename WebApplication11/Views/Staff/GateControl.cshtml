@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Gate Control";
+}
+
+<div class="dash-container">
+    <partial name="_StaffSidebar" />
+
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Gate Assignment & Boarding</h2>
+                <small class="text-muted">Manage boarding gates and real-time flight queue.</small>
+            </div>
+        </header>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="dash-card-main text-center py-5">
+                    <div class="mb-4">
+                        <i class="fa-solid fa-door-open fa-4x text-airline opacity-50"></i>
+                    </div>
+                    <h4 class="fw-bold">Gate Operations Portal</h4>
+                    <p class="text-muted mx-auto" style="max-width: 500px;">
+                        The Gate Control module allows staff to assign aircraft to specific gates and monitor the boarding queue. 
+                        <strong>Note:</strong> Today's gate assignments are handled via the centralized Ground Link system.
+                    </p>
+                    <div class="row g-3 justify-content-center mt-3">
+                        <div class="col-md-3">
+                            <div class="border rounded p-3">
+                                <div class="small text-muted">Active Gates</div>
+                                <div class="h4 mb-0 fw-bold">08</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border rounded p-3">
+                                <div class="small text-muted">Ready to Board</div>
+                                <div class="h4 mb-0 fw-bold text-success">03</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

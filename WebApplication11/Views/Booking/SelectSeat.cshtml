@@ -1,0 +1,164 @@
+@model WebApplication11.Models.Flight
+
+@{
+    ViewData["Title"] = "Select Seats - SkyLux";
+    var bookedSeats = ViewBag.BookedSeats as List<string> ?? new List<string>();
+}
+
+<div class="inner-hero-section">
+    <div class="container">
+        <h1 class="text-white fw-bold display-4 brand-font">Choose Your Seating</h1>
+        <p class="text-white-50 fs-5 mb-0">Select your preferred window, aisle, or extra legroom seats.</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <!-- Step Indicator -->
+    <div class="booking-steps-bar">
+        <div class="step-node active">
+            <div class="step-circle">1</div>
+            <div class="step-label">Select Seats</div>
+        </div>
+        <div class="step-node">
+            <div class="step-circle">2</div>
+            <div class="step-label">Payment</div>
+        </div>
+        <div class="step-node">
+            <div class="step-circle">3</div>
+            <div class="step-label">Confirm</div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Sidebar Info -->
+        <div class="col-lg-5 mb-4 order-lg-2">
+            <div class="premium-card shadow-sm h-100">
+                <span class="text-warning text-uppercase fw-bold" style="font-size:0.75rem; letter-spacing:0.5px;">Flight Summary</span>
+                <h4 class="brand-font fw-bold text-dark mt-1">@Model.DepartureCity to @Model.ArrivalCity</h4>
+                <p class="text-muted small border-bottom pb-3">Flight @Model.FlightNumber | @Model.DepartureTime.ToString("f")</p>
+                
+                <div class="my-4">
+                    <span class="text-muted small fw-semibold text-uppercase d-block mb-2">Seating Policy</span>
+                    <ul class="small text-muted ps-3">
+                        <li class="mb-1">Window seats: rows A & D</li>
+                        <li class="mb-1">Standard seats: rows B & C</li>
+                        <li class="mb-1">Base price: $@Model.Price per seat</li>
+                    </ul>
+                </div>
+
+                <div class="border-top pt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted fw-semibold">Selected Seats:</span>
+                        <span id="selectedSeatsList" class="fw-bold text-dark">—</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="text-muted fw-semibold">Total Price:</span>
+                        <h4 class="fw-bold text-danger mb-0" id="totalPrice">$0</h4>
+                    </div>
+                </div>
+
+                <form asp-action="Checkout" method="post" id="seatForm">
+                    <input type="hidden" name="flightId" value="@Model.Id" />
+                    <input type="hidden" name="selectedSeats" id="selectedSeatsInput" />
+                    <button type="submit" class="btn btn-airline w-100 py-3 fw-bold" id="checkoutBtn" disabled>
+                        Confirm Seats & Pay <i class="fa-solid fa-chevron-right ms-1"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Cabin Selection Map -->
+        <div class="col-lg-7 order-lg-1">
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger shadow-sm border-0 mb-4">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i> @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <div class="airplane-cabin">
+                <div class="cabin-nose">
+                    <h5 class="fw-bold text-muted mb-0"><i class="fa-solid fa-plane-up me-2"></i>FRONT OF CABIN</h5>
+                </div>
+                
+                <!-- Generating Rows -->
+                @for (int i = 1; i <= 10; i++)
+                {
+                    <div class="seat-row">
+                        @foreach (var seatLetter in new[] { "A", "B" })
+                        {
+                            var seatNum = $"{i}{seatLetter}";
+                            var isBooked = bookedSeats.Contains(seatNum);
+                            <div class="seat-item @(isBooked ? "occupied" : "")" data-seat="@seatNum">
+                                @seatNum
+                            </div>
+                        }
+                        
+                        <div class="seat-aisle">@i</div>
+
+                        @foreach (var seatLetter in new[] { "C", "D" })
+                        {
+                            var seatNum = $"{i}{seatLetter}";
+                            var isBooked = bookedSeats.Contains(seatNum);
+                            <div class="seat-item @(isBooked ? "occupied" : "")" data-seat="@seatNum">
+                                @seatNum
+                            </div>
+                        }
+                    </div>
+                }
+
+                <div class="cabin-nose mt-4 mb-0 pt-3" style="border-top: 2px dashed #e0dcd0; border-bottom: none;">
+                    <h5 class="fw-bold text-muted mb-0">REAR OF CABIN</h5>
+                </div>
+            </div>
+
+            <!-- Seat Legend -->
+            <div class="seat-legend mt-4">
+                <div class="legend-item">
+                    <div class="legend-box" style="background: #f1ebd9; border: 1px solid #d4cca9;"></div>
+                    <span class="text-muted small">Available</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box bg-danger"></div>
+                    <span class="text-muted small">Selected</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box" style="background: #e2dfd5; border: 1px solid #d1cbc0;"></div>
+                    <span class="text-muted small">Occupied</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const selectedSeats = new Set();
+        const basePrice = @Model.Price;
+        
+        document.querySelectorAll('.seat-item:not(.occupied)').forEach(seat => {
+            seat.addEventListener('click', function() {
+                const seatNum = this.getAttribute('data-seat');
+                
+                if (this.classList.contains('selected')) {
+                    this.classList.remove('selected');
+                    selectedSeats.delete(seatNum);
+                } else {
+                    this.classList.add('selected');
+                    selectedSeats.add(seatNum);
+                }
+
+                const seatsArray = Array.from(selectedSeats);
+                document.getElementById('selectedSeatsInput').value = seatsArray.join(',');
+                
+                // Update UI summaries
+                const listText = seatsArray.length > 0 ? seatsArray.join(', ') : '—';
+                document.getElementById('selectedSeatsList').innerText = listText;
+                document.getElementById('totalPrice').innerText = '$' + (seatsArray.length * basePrice);
+                
+                // Toggle Button
+                document.getElementById('checkoutBtn').disabled = selectedSeats.size === 0;
+            });
+        });
+    </script>
+}

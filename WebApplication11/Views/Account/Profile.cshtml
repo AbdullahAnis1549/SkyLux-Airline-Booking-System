@@ -1,0 +1,157 @@
+@model WebApplication11.Models.ApplicationUser
+@{
+    ViewData["Title"] = "My Profile - SkyLux";
+}
+
+<div class="inner-hero-section" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=1974&auto=format&fit=crop') no-repeat center center; background-size: cover;">
+    <div class="container">
+        <h1 class="text-white fw-bold display-4 brand-font">User Account</h1>
+        <p class="text-white-50 fs-5 mb-0">Manage your credentials, view premium statuses, and update contact information.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success border-0 shadow-sm mb-4">
+            <i class="fa-solid fa-circle-check me-2"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger border-0 shadow-sm mb-4">
+            <i class="fa-solid fa-circle-exclamation me-2"></i> @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="profile-split-container shadow border">
+        <form asp-action="Profile" method="post" enctype="multipart/form-data" id="profileForm" class="d-flex w-100 flex-wrap flex-lg-nowrap mb-0">
+            @Html.AntiForgeryToken()
+
+            <!-- Left Panel: Profile Overview -->
+            <div class="profile-left-panel text-center py-5 px-4" style="background: linear-gradient(135deg, #111 0%, #222 100%);">
+                <h3 class="brand-font mb-4 text-warning fw-bold">SkyLux Club</h3>
+
+                <div class="profile-img-wrapper mb-4">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" alt="Profile" id="imagePreview" class="profile-img-large" />
+                    }
+                    else
+                    {
+                        <div id="imagePreviewContainer" class="profile-img-large d-flex align-items-center justify-content-center bg-white">
+                            <img src="" id="imagePreview" class="profile-img-large d-none" />
+                            <i id="userIconFallback" class="fa-solid fa-user fa-5x text-muted"></i>
+                        </div>
+                    }
+                    <label for="imageFile" class="edit-photo-btn shadow" title="Upload new photo">
+                        <i class="fa-solid fa-camera"></i>
+                    </label>
+                    <input type="file" name="imageFile" id="imageFile" class="d-none" accept="image/*" />
+                </div>
+
+                <h3 class="brand-font text-white fw-bold mb-1">@Model.Name</h3>
+                <p class="text-white-50 small mb-0">SkyLux Member Since 2026</p>
+
+                <div class="gold-separator mx-auto my-3" style="width: 40px; height: 2px; background: var(--emirates-gold);"></div>
+
+                <div class="w-100 px-3 my-4">
+                    <div class="d-flex justify-content-between align-items-center p-3 rounded" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">
+                        <span class="small opacity-75 text-white">Member Tier:</span>
+                        <span class="badge fw-bold text-dark" style="background: var(--emirates-gold);"><i class="fa-solid fa-crown me-1"></i>Premium Gold</span>
+                    </div>
+                </div>
+
+                <div class="w-100 px-3 mt-auto">
+                    <a asp-action="MyBookings" asp-controller="Booking" class="btn btn-outline-light w-100 rounded-pill py-2 small opacity-75 hover-opacity-100">
+                        <i class="fa-solid fa-ticket me-2 text-warning"></i> View Bookings
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Panel: Edit Details -->
+            <div class="profile-right-panel p-4 p-md-5">
+                <div class="mb-4">
+                    <h4 class="brand-font fw-bold mb-1 text-dark">Personal Information</h4>
+                    <p class="text-muted small">Update your account credentials. Email address is verified and locked.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label asp-for="Name" class="form-label small fw-bold text-muted text-uppercase mb-2">Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="fa-solid fa-user text-muted"></i></span>
+                                <input asp-for="Name" class="form-control bg-light border-0" placeholder="Full Name" required />
+                            </div>
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label asp-for="Email" class="form-label small fw-bold text-muted text-uppercase mb-2">Email Address (Locked)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="fa-solid fa-lock text-muted"></i></span>
+                                <input asp-for="Email" class="form-control bg-light border-0 text-muted" placeholder="Email Address" readonly />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label asp-for="Phone" class="form-label small fw-bold text-muted text-uppercase mb-2">Phone Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="fa-solid fa-phone text-muted"></i></span>
+                                <input asp-for="Phone" class="form-control bg-light border-0" placeholder="03XXXXXXXXX" required />
+                            </div>
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-5">
+                        <button type="submit" class="btn btn-airline w-100 py-3 fw-bold text-uppercase">
+                            Save Changes & Update Profile <i class="fa-solid fa-circle-check ms-2"></i>
+                        </button>
+                        <p class="text-center mt-3 mb-0 small text-muted">Updates are immediately saved and distributed to flight manifests.</p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Custom logic to handle image previews
+        document.getElementById('imageFile').addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('imagePreview');
+                    const container = document.getElementById('imagePreviewContainer');
+                    const fallback = document.getElementById('userIconFallback');
+
+                    if (img) {
+                        img.src = e.target.result;
+                        img.classList.remove('d-none');
+                    }
+                    if (container) {
+                        // In case imagePreview is inside a container, make sure it is visible
+                        let nestedImg = container.querySelector('img');
+                        if (nestedImg) {
+                            nestedImg.src = e.target.result;
+                            nestedImg.classList.remove('d-none');
+                        }
+                    }
+                    if (fallback) {
+                        fallback.classList.add('d-none');
+                    }
+                }
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Airport Announcements";
+}
+
+<div class="dash-container">
+    <partial name="_StaffSidebar" />
+
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Public Address System</h2>
+                <small class="text-muted">Broadcast important flight updates and security alerts.</small>
+            </div>
+            <button class="btn btn-airline btn-sm rounded-pill"><i class="fa-solid fa-microphone me-2"></i> LIVE BROADCAST</button>
+        </header>
+
+        <div class="dash-card-main">
+            <h6 class="fw-bold mb-4">Standard Operational Templates</h6>
+            <div class="list-group list-group-flush">
+                <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <div>
+                        <div class="fw-bold">General Boarding Call</div>
+                        <small class="text-muted">Standard announcement for all zones to begin boarding.</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-dark">Play</button>
+                </div>
+                <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <div>
+                        <div class="fw-bold">Last and Final Call</div>
+                        <small class="text-muted">Urgent alert for remaining passengers of a specific flight.</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-dark">Play</button>
+                </div>
+                <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <div>
+                        <div class="fw-bold">Security Alert - Level 1</div>
+                        <small class="text-muted">Protocol for unattended baggage or minor security disruption.</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger">Play</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info border-0 shadow-sm mt-4 small">
+            <i class="fa-solid fa-info-circle me-2"></i> Announcement logs are automatically stored for 24 hours.
+        </div>
+    </main>
+</div>

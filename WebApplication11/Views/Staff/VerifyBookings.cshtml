@@ -1,0 +1,99 @@
+@model IEnumerable<WebApplication11.Models.Booking>
+@{
+    ViewData["Title"] = "Check-in Portal";
+}
+
+<div class="dash-container">
+    <partial name="_StaffSidebar" />
+
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Passenger Verification</h2>
+                <small class="text-muted">Confirm PNR and update check-in status for boarding.</small>
+            </div>
+            @if(ViewBag.PNR != null || ViewBag.FlightId != null)
+            {
+                <a asp-action="VerifyBookings" class="btn btn-sm btn-outline-secondary rounded-pill">Clear Filters</a>
+            }
+        </header>
+
+        <!-- Search Bar -->
+        <div class="dash-card-main mb-4 p-4">
+            <form asp-action="VerifyBookings" method="get" class="row g-3">
+                <div class="col-md-10">
+                    <input type="text" name="pnr" class="form-control form-control-lg border-0 bg-light" 
+                           placeholder="Enter PNR (e.g. 5A9B2C)..." value="@ViewBag.PNR" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-airline w-100 h-100 fw-bold">SEARCH</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Bookings Table -->
+        <div class="dash-card-main">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr class="small text-uppercase text-muted">
+                            <th class="ps-4">Ticket/PNR</th>
+                            <th>Passenger</th>
+                            <th>Flight Details</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Operational Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if(!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="fa-solid fa-folder-open fa-2x mb-2 d-block opacity-25"></i>
+                                    No matching bookings found.
+                                </td>
+                            </tr>
+                        }
+                        @foreach (var booking in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-bold text-airline fs-5">#@booking.PNR</div>
+                                    <small class="text-muted">Seat: @booking.SeatNumbers</small>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@booking.User?.Name</div>
+                                    <div class="small text-muted">@booking.User?.Email</div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold">@booking.Flight?.FlightNumber</div>
+                                    <div class="small">@booking.Flight?.DepartureCity <i class="fa-solid fa-arrow-right mx-1 opacity-50"></i> @booking.Flight?.ArrivalCity</div>
+                                </td>
+                                <td>
+                                    <span class="status-badge-outline @(booking.Status == "Checked-In" ? "text-success" : "text-warning")">
+                                        @booking.Status
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    @if (booking.Status == "Confirmed")
+                                    {
+                                        <form asp-action="UpdateStatus" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="bookingId" value="@booking.Id" />
+                                            <input type="hidden" name="status" value="Checked-In" />
+                                            <button type="submit" class="btn btn-sm btn-airline px-4 shadow-sm">CONFIRM CHECK-IN</button>
+                                        </form>
+                                    }
+                                    else if (booking.Status == "Checked-In")
+                                    {
+                                        <button class="btn btn-sm btn-outline-success px-4" disabled><i class="fa-solid fa-check me-1"></i> BOARDING READY</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>

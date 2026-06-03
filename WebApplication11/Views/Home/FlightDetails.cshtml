@@ -1,0 +1,105 @@
+@model WebApplication11.Models.Flight
+@{
+    ViewData["Title"] = $"Flight Details: {Model.FlightNumber} - SkyLux";
+}
+
+<div class="inner-hero-section">
+    <div class="container">
+        <h1 class="text-white fw-bold display-4 brand-font">Flight Summary</h1>
+        <p class="text-white-50 fs-5 mb-0">Confirm your flight schedule and proceed to seat selection.</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card boarding-pass-card shadow">
+                <!-- Boarding Pass Header -->
+                <div class="boarding-pass-header">
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="fa-solid fa-plane-departure text-warning fs-4"></i>
+                        <div>
+                            <span class="text-white-50 text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">SkyLux Flight</span>
+                            <h4 class="mb-0 fw-bold">@Model.FlightNumber</h4>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="badge text-bg-warning px-3 py-2 fw-semibold text-dark fs-6" style="letter-spacing: 0.5px;">BOARDING PASS</span>
+                    </div>
+                </div>
+
+                <!-- Boarding Pass Body -->
+                <div class="boarding-pass-body">
+                    <!-- Route Visualization -->
+                    <div class="row align-items-center mb-5">
+                        <div class="col-md-4 text-center text-md-start">
+                            <h1 class="display-3 fw-bold mb-0 text-dark" style="font-family: 'Inter', sans-serif;">@Model.DepartureCity.Substring(0, Math.Min(3, Model.DepartureCity.Length)).ToUpper()</h1>
+                            <h5 class="fw-bold mb-1">@Model.DepartureCity</h5>
+                            <p class="text-muted small mb-0">Departure City</p>
+                        </div>
+                        
+                        <div class="col-md-4 text-center py-3 py-md-0">
+                            <span class="route-duration bg-light px-3 py-1.5 rounded-pill fw-semibold text-muted" style="font-size: 0.8rem;">
+                                <i class="fa-regular fa-clock me-1"></i> @((Model.ArrivalTime - Model.DepartureTime).ToString(@"h\h\ m\m"))
+                            </span>
+                            <div class="route-visual-line my-3">
+                                <i class="fa-solid fa-plane route-plane" style="color: var(--emirates-red);"></i>
+                            </div>
+                            <span class="small text-muted fw-bold text-uppercase" style="letter-spacing: 1px; font-size: 0.7rem;">Direct Flight</span>
+                        </div>
+                        
+                        <div class="col-md-4 text-center text-md-end">
+                            <h1 class="display-3 fw-bold mb-0 text-dark" style="font-family: 'Inter', sans-serif;">@Model.ArrivalCity.Substring(0, Math.Min(3, Model.ArrivalCity.Length)).ToUpper()</h1>
+                            <h5 class="fw-bold mb-1">@Model.ArrivalCity</h5>
+                            <p class="text-muted small mb-0">Arrival City</p>
+                        </div>
+                    </div>
+
+                    <!-- Divider with ticket circles -->
+                    <div class="boarding-pass-divider"></div>
+
+                    <!-- Flight Timing Details Grid -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-sm-6 col-md-3">
+                            <small class="text-muted text-uppercase fw-bold d-block mb-1" style="font-size: 0.7rem; letter-spacing: 0.5px;">Departure Date</small>
+                            <span class="fw-semibold text-dark">@Model.DepartureTime.ToString("ddd, dd MMM yyyy")</span>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <small class="text-muted text-uppercase fw-bold d-block mb-1" style="font-size: 0.7rem; letter-spacing: 0.5px;">Departure Time</small>
+                            <span class="fw-semibold text-dark">@Model.DepartureTime.ToString("hh:mm tt")</span>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <small class="text-muted text-uppercase fw-bold d-block mb-1" style="font-size: 0.7rem; letter-spacing: 0.5px;">Arrival Date</small>
+                            <span class="fw-semibold text-dark">@Model.ArrivalTime.ToString("ddd, dd MMM yyyy")</span>
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <small class="text-muted text-uppercase fw-bold d-block mb-1" style="font-size: 0.7rem; letter-spacing: 0.5px;">Arrival Time</small>
+                            <span class="fw-semibold text-dark">@Model.ArrivalTime.ToString("hh:mm tt")</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-5 border-top pt-4">
+                        <div class="col-md-6">
+                            <small class="text-muted text-uppercase fw-bold d-block mb-1" style="font-size: 0.7rem; letter-spacing: 0.5px;">Aircraft / Layout</small>
+                            <span class="fw-semibold text-dark"><i class="fa-solid fa-plane-slanted me-2 text-muted"></i>Boeing 777-300ER (@Model.TotalSeats Total Seats)</span>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted text-uppercase fw-bold d-block mb-1" style="font-size: 0.7rem; letter-spacing: 0.5px;">Base Ticket Price</small>
+                            <h3 class="fw-bold mb-0 text-danger" style="font-family: 'Inter', sans-serif;">$@Model.Price <span class="fs-6 text-muted fw-normal">/ seat</span></h3>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="d-flex flex-wrap gap-3 pt-3 border-top justify-content-between align-items-center">
+                        <a asp-controller="Home" asp-action="FlightList" class="btn btn-airline-outline">
+                            <i class="fa-solid fa-arrow-left me-2"></i> Back to Flights
+                        </a>
+                        <a asp-controller="Booking" asp-action="SelectSeat" asp-route-flightId="@Model.Id" class="btn btn-airline py-3 px-5 fw-bold">
+                            Select Seats <i class="fa-solid fa-couch ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

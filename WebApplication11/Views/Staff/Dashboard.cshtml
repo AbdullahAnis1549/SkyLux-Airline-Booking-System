@@ -1,0 +1,162 @@
+@model WebApplication11.Controllers.StaffDashboardViewModel
+@{
+    ViewData["Title"] = "Staff Hub";
+}
+
+<div class="dash-container">
+    <!-- Left Sidebar -->
+    <partial name="_StaffSidebar" />
+
+    <!-- Main Content -->
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Ground Operations</h2>
+                <small class="text-muted">Airport Central Command</small>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-white p-2 px-3 rounded-pill shadow-sm small">
+                    <i class="fa-solid fa-clock text-airline me-1"></i> @DateTime.Now.ToString("HH:mm") Local Time
+                </div>
+                <button class="btn btn-white shadow-sm rounded-circle"><i class="fa-solid fa-headset"></i></button>
+            </div>
+        </header>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger border-0 shadow-sm alert-dismissible fade show" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i> @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <!-- Top Stat Cards -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="mini-stat-card shadow-sm border-start border-4 border-primary">
+                    <div class="stat-icon-box">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted d-block">Today's Flights</small>
+                        <span class="h4 fw-bold mb-0">@Model.TodayFlights.Count</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mini-stat-card shadow-sm border-start border-4 border-warning">
+                    <div class="stat-icon-box" style="background: #f39c12;">
+                        <i class="fa-solid fa-user-clock"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted d-block">Pending Check-ins</small>
+                        <span class="h4 fw-bold mb-0">@Model.PendingCheckins</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mini-stat-card shadow-sm border-start border-4 border-success">
+                    <div class="stat-icon-box" style="background: #27ae60;">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted d-block">System Status</small>
+                        <span class="h6 fw-bold mb-0 text-success">OPERATIONAL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Workspace Row -->
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="dash-card-main">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0"><i class="fa-solid fa-list-check me-2 text-airline"></i> Flight Manifest Control</h5>
+                        <div class="btn-group gap-2">
+                            <button class="btn btn-sm btn-outline-secondary rounded-pill pe-3 ps-3">Refresh</button>
+                            <a asp-action="VerifyBookings" class="btn btn-sm btn-airline rounded-pill pe-3 ps-3">Verify PNR</a>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive p-3">
+                        <table class="table table-hover align-middle datatable">
+                            <thead class="bg-light">
+                                <tr class="small text-uppercase text-muted">
+                                    <th class="ps-4">Flight & Status</th>
+                                    <th>Service Route</th>
+                                    <th>Departure</th>
+                                    <th class="text-end pe-4">Operational Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach(var flight in Model.TodayFlights)
+                                {
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="fw-bold">@flight.FlightNumber</div>
+                                            <form asp-action="UpdateFlightStatus" method="post" class="mt-1">
+                                                <input type="hidden" name="flightId" value="@flight.Id" />
+                                                <select name="status" class="form-select form-select-sm border-0 bg-light p-0 ps-1" style="font-size: 0.7rem; width: 90px;" onchange="this.form.submit()">
+                                                    <option value="Scheduled" selected=@(flight.Status == "Scheduled")>SCHEDULED</option>
+                                                    <option value="Boarding" selected=@(flight.Status == "Boarding")>BOARDING</option>
+                                                    <option value="Delayed" selected=@(flight.Status == "Delayed")>DELAYED</option>
+                                                    <option value="Departed" selected=@(flight.Status == "Departed")>DEPARTED</option>
+                                                </select>
+                                            </form>
+                                        </td>
+                                        <td>
+                                            <div class="small">
+                                                <span class="fw-bold">@flight.DepartureCity</span> 
+                                                <i class="fa-solid fa-arrow-right mx-1 text-muted"></i> 
+                                                <span>@flight.ArrivalCity</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge bg-light text-dark fw-normal border">@flight.DepartureTime.ToString("HH:mm")</span></td>
+                                        <td class="text-end pe-4">
+                                            <div class="btn-group shadow-sm rounded">
+                                                <a asp-action="DownloadManifest" asp-route-flightId="@flight.Id" class="btn btn-sm btn-white border-end" title="CSV Manifest"><i class="fa-solid fa-download text-success"></i></a>
+                                                <a asp-action="VerifyBookings" asp-route-flightId="@flight.Id" class="btn btn-sm btn-white" title="Check-in Passengers"><i class="fa-solid fa-users text-airline"></i> Check-ins</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Right Sidebar Feed (Recent Activity) -->
+    <aside class="dash-right-feed">
+        <h6 class="fw-bold mb-4">Recent Personnel Activity</h6>
+        @if(!Model.RecentCheckins.Any())
+        {
+            <div class="text-center py-5 opacity-50">
+                <i class="fa-solid fa-hourglass fa-2x mb-2"></i>
+                <div class="small">No activity yet</div>
+            </div>
+        }
+        @foreach(var checkin in Model.RecentCheckins)
+        {
+            <div class="booking-feed-item border-0 bg-light rounded-3 mb-3 p-3">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="fw-bold">@checkin.User.Name</div>
+                    <span class="badge @(checkin.Status == "Checked-In" ? "bg-success" : "bg-airline")" style="font-size: 0.6rem;">@checkin.Status.ToUpper()</span>
+                </div>
+                <div class="small text-muted mb-2">PNR: <span class="fw-bold text-dark">@checkin.PNR</span></div>
+                <div class="d-flex align-items-center gap-2 small">
+                    <i class="fa-solid fa-plane-circle-check text-muted"></i>
+                    <span>@checkin.Flight.FlightNumber | Seat @checkin.SeatNumbers</span>
+                </div>
+            </div>
+        }
+        
+        <div class="dash-card-main mt-4 p-3 bg-dark text-white text-center">
+            <div class="small opacity-50 mb-1">Gate Support</div>
+            <div class="fw-bold">EXT 405</div>
+        </div>
+    </aside>
+</div>

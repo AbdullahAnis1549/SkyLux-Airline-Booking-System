@@ -1,0 +1,178 @@
+@model IEnumerable<WebApplication11.Models.Flight>
+@{
+    ViewData["Title"] = "Flight Schedule";
+}
+
+<div class="dash-container">
+    <partial name="_AdminSidebar" />
+
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="brand-font fw-bold mb-0">Flight Schedule</h2>
+                <small class="text-muted">Manage all airline flight routes and timings.</small>
+            </div>
+        </header>
+
+        <!-- New Flight Creation Card -->
+        <div class="dash-card-main mb-4 border-0 shadow-sm" style="background: #fff;">
+            <h5 class="fw-bold mb-3 small text-uppercase text-muted border-bottom pb-2"><i class="fa-solid fa-plus-circle me-1"></i> Initialize New Flight</h5>
+            <form asp-action="CreateFlight" method="post">
+                @Html.AntiForgeryToken()
+                <div class="row g-3">
+                    <div class="col-md-2">
+                        <label class="small fw-bold">Flight No</label>
+                        <input class="form-control form-control-sm" name="FlightNumber" placeholder="EK-101" required />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="small fw-bold">From</label>
+                        <input class="form-control form-control-sm" name="DepartureCity" placeholder="City" required />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="small fw-bold">To</label>
+                        <input class="form-control form-control-sm" name="ArrivalCity" placeholder="City" required />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="small fw-bold">Departure</label>
+                        <input class="form-control form-control-sm" name="DepartureTime" type="datetime-local" required />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="small fw-bold">Arrival</label>
+                        <input class="form-control form-control-sm" name="ArrivalTime" type="datetime-local" required />
+                    </div>
+                    <div class="col-md-1">
+                        <label class="small fw-bold">Seats</label>
+                        <input class="form-control form-control-sm" name="TotalSeats" type="number" min="1" value="250" required />
+                    </div>
+                    <div class="col-md-1">
+                        <label class="small fw-bold">Price ($)</label>
+                        <input class="form-control form-control-sm" name="Price" type="number" step="0.01" min="0.01" value="450" required />
+                    </div>
+                    <div class="col-12 text-end mt-3">
+                        <button type="submit" class="btn btn-airline btn-sm px-4">Create Flight</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        @{
+            var upcoming = Model.Where(f => f.DepartureTime >= DateTime.Now).OrderBy(f => f.DepartureTime);
+            var past = Model.Where(f => f.DepartureTime < DateTime.Now).OrderByDescending(f => f.DepartureTime);
+        }
+
+        <!-- Tabs Navigation -->
+        <ul class="nav nav-tabs mb-4 border-0" id="flightTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold border-0 border-bottom border-3 px-4" id="upcoming-tab" data-bs-toggle="tab" data-bs-target="#upcoming" type="button" role="tab">
+                    Active Schedule <span class="badge bg-primary ms-2">@upcoming.Count()</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold border-0 border-bottom border-3 px-4 text-muted" id="past-tab" data-bs-toggle="tab" data-bs-target="#past" type="button" role="tab">
+                    Past Flights Archive <span class="badge bg-secondary ms-2">@past.Count()</span>
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="flightTabsContent">
+            <!-- Table Container -->
+            <div class="dash-card-main p-0 overflow-hidden border-0 shadow-sm">
+                <div class="tab-pane fade show active" id="upcoming" role="tabpanel">
+                    <div class="table-responsive p-3">
+                        <table class="table table-hover align-middle mb-0 datatable">
+                            <thead class="bg-light">
+                                <tr class="small text-uppercase text-muted">
+                                    <th class="ps-4">Flight</th>
+                                    <th>Route</th>
+                                    <th>Status</th>
+                                    <th>Departure</th>
+                                    <th>Inventory</th>
+                                    <th>Price</th>
+                                    <th class="text-end pe-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var flight in upcoming)
+                                {
+                                    <tr>
+                                        <td class="ps-4"><div class="fw-bold fs-6">@flight.FlightNumber</div></td>
+                                        <td>
+                                            <div class="small fw-bold">@flight.DepartureCity <i class="fa-solid fa-arrow-right mx-1 text-muted opacity-50"></i> @flight.ArrivalCity</div>
+                                        </td>
+                                        <td>
+                                            <span class="badge @(flight.Status == "Delayed" ? "text-bg-danger" : "text-bg-success") px-2" style="font-size: 0.7rem;">@flight.Status.ToUpper()</span>
+                                        </td>
+                                        <td>
+                                            <div class="small">@flight.DepartureTime.ToString("dd MMM, HH:mm")</div>
+                                        </td>
+                                        <td><div class="small">@flight.TotalSeats Seats</div></td>
+                                        <td><div class="fw-bold">$@flight.Price</div></td>
+                                        <td class="text-end pe-4">
+                                            <form asp-action="DeleteFlight" method="post" onsubmit="return confirm('Delete this flight?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@flight.Id" />
+                                                <button type="submit" class="btn btn-sm btn-outline-danger border-0"><i class="fa-solid fa-trash"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Past Flights Archive -->
+                <div class="tab-pane fade" id="past" role="tabpanel">
+                    <div class="table-responsive p-3">
+                        <table class="table table-hover align-middle mb-0 opacity-75 datatable">
+                            <thead class="table-secondary">
+                                <tr class="small text-uppercase text-muted">
+                                    <th class="ps-4">Flight</th>
+                                    <th>Route</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Final Inventory</th>
+                                    <th class="text-end pe-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var flight in past)
+                                {
+                                    <tr class="bg-light">
+                                        <td class="ps-4 text-muted">@flight.FlightNumber</td>
+                                        <td><div class="small">@flight.DepartureCity to @flight.ArrivalCity</div></td>
+                                        <td><div class="small">@flight.DepartureTime.ToString("dd MMM yyyy")</div></td>
+                                        <td><span class="badge bg-secondary px-2" style="font-size: 0.7rem;">COMPLETED</span></td>
+                                        <td><div class="small">@flight.TotalSeats Total Seats</div></td>
+                                        <td class="text-end pe-4">
+                                            <form asp-action="DeleteFlight" method="post" onsubmit="return confirm('Permanently delete this historical record?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@flight.Id" />
+                                                <button type="submit" class="btn btn-sm btn-link text-danger p-0"><i class="fa-solid fa-trash-can"></i></button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .nav-tabs .nav-link {
+        color: #6c757d;
+        border-bottom: 3px solid transparent !important;
+    }
+    .nav-tabs .nav-link.active {
+        color: var(--emirates-red) !important;
+        border-bottom-color: var(--emirates-red) !important;
+        background: transparent !important;
+    }
+</style>
+

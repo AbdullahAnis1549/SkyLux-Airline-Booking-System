@@ -1,0 +1,36 @@
+<aside class="dash-sidebar">
+    <div class="d-flex justify-content-between align-items-center mb-5 px-2">
+        <h3 class="brand-font fw-bold mb-0" style="color: var(--dash-accent)">SkyLux <small style="font-size: 0.5em; vertical-align: middle;" class="text-muted">STAFF</small></h3>
+        <button type="button" class="btn-close close-sidebar-btn d-lg-none" aria-label="Close"></button>
+    </div>
+    
+    <nav>
+        <a href="/Staff/Dashboard" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+            <i class="fa-solid fa-gauge-high"></i> Operations
+        </a>
+        <a href="/Staff/VerifyBookings" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "VerifyBookings" ? "active" : "")">
+            <i class="fa-solid fa-clipboard-check"></i> Check-in Portal
+        </a>
+        <a href="/Staff/GateControl" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "GateControl" ? "active" : "")">
+            <i class="fa-solid fa-plane-arrival"></i> Gate Control
+        </a>
+        <a href="/Staff/Announcements" class="dash-nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Announcements" ? "active" : "")">
+            <i class="fa-solid fa-bullhorn"></i> Announcements
+        </a>
+        <a href="/Account/Profile" class="dash-nav-item">
+            <i class="fa-solid fa-user-circle"></i> My Profile
+        </a>
+        <a href="javascript:void(0)" onclick="toggleDarkMode()" class="dash-nav-item mt-4 border-top pt-3">
+            <i class="fa-solid fa-moon text-primary"></i> <b>Dark Mode Toggle</b>
+        </a>
+    </nav>
+
+    <div class="mt-auto pt-4 border-top">
+        <form action="/Account/Logout" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="dash-nav-item border-0 bg-transparent w-100 text-danger" style="margin-left: -5px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </button>
+        </form>
+    </div>
+</aside>

@@ -1,0 +1,16 @@
+# Visual Studio / .NET
+[Oo]bj/
+[Bb]in/
+[Pp]ublish/
+.vs/
+*.user
+*.suo
+
+# Node
+node_modules/
+
+# Local config
+appsettings.Development.json
+
+# Mac
+.DS_Store

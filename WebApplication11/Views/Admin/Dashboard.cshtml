@@ -1,0 +1,236 @@
+@model WebApplication11.Models.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="dash-container">
+    <!-- Left Sidebar -->
+    <partial name="_AdminSidebar" />
+
+    <!-- Main Content -->
+    <main class="dash-content">
+        <header class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="fw-bold mb-0">Dashboard</h2>
+                <small class="text-muted">Welcome back, Admin</small>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="input-group" style="width: 250px;">
+                    <span class="input-group-text bg-white border-end-0 border-0"><i class="fa-solid fa-search text-muted"></i></span>
+                    <input type="text" class="form-control border-start-0 border-0 bg-white" placeholder="Search anything">
+                </div>
+                <button class="btn btn-white shadow-sm rounded-circle"><i class="fa-solid fa-bell"></i></button>
+                <div class="d-flex align-items-center gap-2 ps-3 border-start">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=random" class="rounded-pill" width="35">
+                    <div class="small">
+                        <div class="fw-bold">Administrator</div>
+                        <div class="text-muted" style="font-size: 0.7rem;">SkyLux HQ</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Top Stat Cards -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="mini-stat-card shadow-sm">
+                    <div class="stat-icon-box" style="background: #1a1a1a;">
+                        <i class="fa-solid fa-plane"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted d-block">Active Flights</small>
+                        <span class="h4 fw-bold mb-0">@Model.TotalFlights</span>
+                        <small class="text-success ms-2"><i class="fa-solid fa-arrow-up"></i> 2.5%</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mini-stat-card shadow-sm">
+                    <div class="stat-icon-box" style="background: #e74c3c;">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted d-block">Canceled Flights</small>
+                        <span class="h4 fw-bold mb-0">3</span>
+                        <small class="text-danger ms-2"><i class="fa-solid fa-arrow-down"></i> 1.2%</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="mini-stat-card shadow-sm">
+                    <div class="stat-icon-box" style="background: #27ae60;">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted d-block">Total Revenue</small>
+                        <span class="h4 fw-bold mb-0">$@Model.TotalRevenue.ToString("N0")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="dash-card-main">
+                    <div class="d-flex justify-content-between mb-4">
+                        <h6 class="fw-bold mb-0">Ticket Sales</h6>
+                        <select class="form-select form-select-sm border-0 bg-light" style="width: auto;">
+                            <option>Last 6 Months</option>
+                        </select>
+                    </div>
+                    <canvas id="salesChart" height="200"></canvas>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="dash-card-main">
+                    <div class="d-flex justify-content-between mb-4">
+                        <h6 class="fw-bold mb-0">Revenue Growth</h6>
+                        <select class="form-select form-select-sm border-0 bg-light" style="width: auto;">
+                            <option>Last 6 Months</option>
+                        </select>
+                    </div>
+                    <canvas id="revenueChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="dash-card-main h-100">
+                    <h6 class="fw-bold mb-4">Top Flight Routes</h6>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Dubai (DXB) - London (LHR)</span>
+                            <span>$350,000</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-airline" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>London (LHR) - New York (JFK)</span>
+                            <span>$220,000</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-dark" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Tokyo (HND) - Singapore (SIN)</span>
+                            <span>$180,000</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-airline" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="dash-card-main h-100">
+                    <h6 class="fw-bold mb-4">Flights Schedule</h6>
+                    <canvas id="scheduleChart" height="150"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Right Sidebar Feed -->
+    <aside class="dash-right-feed">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h6 class="fw-bold mb-0">All Bookings</h6>
+            <a asp-action="ViewBookings" class="small text-muted">See All</a>
+        </div>
+
+        @foreach(var booking in Model.RecentBookings)
+        {
+            <div class="booking-feed-item">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="fw-bold" style="color: var(--dash-accent)">@booking.Flight.FlightNumber</span>
+                    <span class="text-muted"><i class="fa-solid fa-user me-1"></i> @booking.SeatsBooked</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="text-center">
+                        <div class="fw-bold">@booking.Flight.DepartureCity.Substring(0, 3).ToUpper()</div>
+                        <div class="small text-muted">@booking.Flight.DepartureTime.ToString("HH:mm")</div>
+                    </div>
+                    <div class="flex-grow-1 mx-3 flight-path-indicator"></div>
+                    <div class="text-center">
+                        <div class="fw-bold">@booking.Flight.ArrivalCity.Substring(0, 3).ToUpper()</div>
+                        <div class="small text-muted">@booking.Flight.ArrivalTime.ToString("HH:mm")</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </aside>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Sales Chart
+        new Chart(document.getElementById('salesChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Tickets',
+                    data: [3500, 4200, 3800, 5000, 4800, 6000],
+                    borderColor: '#b39a59',
+                    backgroundColor: 'rgba(179, 154, 89, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { display: false }, x: { grid: { display: false } } }
+            }
+        });
+
+        // Revenue Chart
+        new Chart(document.getElementById('revenueChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [
+                    {
+                        label: 'Income',
+                        data: [15000, 18000, 16000, 22000, 21000, 25000],
+                        borderColor: '#b39a59',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Expense',
+                        data: [10000, 12000, 11000, 14000, 13000, 15000],
+                        borderColor: '#1a1a1a',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { display: false }, x: { grid: { display: false } } }
+            }
+        });
+
+        // Schedule Bar Chart
+        new Chart(document.getElementById('scheduleChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [
+                    { label: 'Domestic', data: [50, 60, 45, 80, 75, 90, 85], backgroundColor: '#b39a59' },
+                    { label: 'Intl', data: [30, 40, 25, 50, 45, 60, 55], backgroundColor: '#1a1a1a' }
+                ]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { display: false }, x: { grid: { display: false } } }
+            }
+        });
+    </script>
+}
