@@ -188,7 +188,7 @@
         <div class="container">
             <h2 class="mb-4 brand-font fw-bold">Search Results</h2>
 
-            @if (Model.Flights != null && Model.Flights.Any())
+            @if (Model?.Flights != null && Model.Flights.Any())
             {
                 <div class="row g-4">
                     @foreach (var flight in Model.Flights)

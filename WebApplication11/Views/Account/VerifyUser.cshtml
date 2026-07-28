@@ -45,7 +45,7 @@
                 @if (!ViewData.ModelState.IsValid && ViewData.ModelState[""]?.Errors.Count > 0)
                 {
                     <div class="alert alert-danger px-3 py-2 border-0 mb-4">
-                        @foreach (var error in ViewData.ModelState[""]?.Errors)
+                        @foreach (var error in ViewData.ModelState[""]?.Errors ?? new Microsoft.AspNetCore.Mvc.ModelBinding.ModelErrorCollection())
                         {
                             <p class="mb-0 small"><i class="fa-solid fa-triangle-exclamation me-1"></i> @error.ErrorMessage</p>
                         }

@@ -9,8 +9,13 @@
 # Node
 node_modules/
 
-# Local config
+# ASP.NET Publish Profiles
+**/Properties/PublishProfiles/*.pubxml
+**/Properties/PublishProfiles/*.pubxml.user
+
+# Local configuration (contains secrets)
 appsettings.Development.json
 
 # Mac
 .DS_Store
+

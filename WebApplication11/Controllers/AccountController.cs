@@ -124,9 +124,9 @@ namespace WebApplication11.Controllers
             HttpContext.Session.SetString("UserRole", user.UserRole ?? "user");
             HttpContext.Session.SetString("UserImageUrl", user.ImageUrl ?? "");
 
-            if (user.UserRole.ToLower() == "admin")
+            if (user.UserRole?.ToLower() == "admin")
                 return RedirectToAction("Dashboard", "Admin");
-            else if (user.UserRole.ToLower() == "staff")
+            else if (user.UserRole?.ToLower() == "staff")
                 return RedirectToAction("Dashboard", "Staff");
             else
                 return RedirectToAction("Index", "Home");

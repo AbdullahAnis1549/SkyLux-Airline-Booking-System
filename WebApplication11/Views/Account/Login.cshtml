@@ -3,20 +3,14 @@
 }
 
 <div class="auth-split-container">
-    <!-- Left panel (brand side) -->
-    <div class="auth-sidebar-banner">
-        <div class="brand-info mb-4">
-            <h1 class="brand-font display-3 fw-bold mb-2" style="color: var(--emirates-gold);">SkyLux</h1>
-            <h2 class="brand-font h3 text-white-50">Redefining Premium Aviation</h2>
-        </div>
-        <p class="fs-5 text-white-50 max-width-450 mb-0">Join the SkyLux Club today to experience luxury bookings, priority check-in, and member-only privilege rewards.</p>
-    </div>
-
-    <!-- Right panel (form side) -->
     <div class="auth-form-panel">
-        <div class="auth-card shadow">
+        <div class="auth-brand-header">
+            <h1 class="brand-font h2 fw-bold mb-0">Sky<span class="brand-accent">Lux</span></h1>
+        </div>
+
+        <div class="auth-card">
             <div class="text-center mb-4">
-                <i class="fa-solid fa-plane-up fs-2 mb-3 text-warning"></i>
+                <i class="fa-solid fa-plane-up fs-2 mb-3" style="color: var(--emirates-gold);"></i>
                 <h3 class="brand-font fw-bold mb-1">Welcome Back</h3>
                 <p class="text-muted small">Sign in to manage flights, select seats, and review bookings.</p>
             </div>
@@ -42,7 +36,7 @@
                     <label for="Email" class="form-label small fw-bold text-muted text-uppercase">Email Address</label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-0"><i class="fa-solid fa-envelope text-muted"></i></span>
-                        <input type="email" name="email" id="Email" class="form-control bg-light border-0" 
+                        <input type="email" name="email" id="Email" class="form-control bg-light border-0"
                                placeholder="user@gmail.com" required autofocus data-val="true" data-val-required="Please enter your email." data-val-email="Invalid email format" />
                     </div>
                     <span class="text-danger small fw-bold" data-valmsg-for="email" data-valmsg-replace="true"></span>
@@ -52,7 +46,7 @@
                     <label for="Password" class="form-label small fw-bold text-muted text-uppercase">Password</label>
                     <div class="input-group">
                         <span class="input-group-text bg-light border-0"><i class="fa-solid fa-lock text-muted"></i></span>
-                        <input type="password" name="password" id="Password" class="form-control bg-light border-0" 
+                        <input type="password" name="password" id="Password" class="form-control bg-light border-0"
                                placeholder="••••••••" required data-val="true" data-val-required="Please enter your password." />
                     </div>
                     <span class="text-danger small fw-bold" data-valmsg-for="password" data-valmsg-replace="true"></span>

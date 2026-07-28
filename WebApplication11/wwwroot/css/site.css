@@ -8,7 +8,6 @@
     --emirates-bg: #f8f6f0;
     --emirates-white: #ffffff;
     --glass-bg: rgba(255, 255, 255, 0.9);
-    
     /* Luxury Dashboard UI Variables */
     --dash-bg: #f5f3ec;
     --dash-sidebar: #ffffff;
@@ -37,16 +36,19 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     width: 8px;
     height: 8px;
 }
+
 ::-webkit-scrollbar-track {
     background: #f1f1f1;
 }
+
 ::-webkit-scrollbar-thumb {
     background: var(--emirates-gold);
     border-radius: 4px;
 }
-::-webkit-scrollbar-thumb:hover {
-    background: var(--emirates-red);
-}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--emirates-red);
+    }
 
 /* =========================================
    NAVBAR & HEADER (PREMIUM STICKY & TRANSITIONS)
@@ -64,80 +66,80 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     z-index: 1050;
 }
 
-/* Navbar Brand - The Iconic Red Tag */
-.airline-nav .navbar-brand {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--emirates-white) !important;
-    background-color: var(--emirates-red);
-    padding: 1.15rem 1.5rem !important;
-    margin-top: -1.25rem;
-    margin-bottom: -1.25rem;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-bottom-left-radius: 4px;
-    border-bottom-right-radius: 4px;
-    box-shadow: 0 4px 15px rgba(215, 25, 33, 0.35);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
+    /* Navbar Brand - The Iconic Red Tag */
+    .airline-nav .navbar-brand {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--emirates-white) !important;
+        background-color: var(--emirates-red);
+        padding: 1.15rem 1.5rem !important;
+        margin-top: -1.25rem;
+        margin-bottom: -1.25rem;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-bottom-left-radius: 4px;
+        border-bottom-right-radius: 4px;
+        box-shadow: 0 4px 15px rgba(215, 25, 33, 0.35);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-.airline-nav .navbar-brand:hover {
-    background-color: var(--emirates-dark-red);
-    transform: translateY(2px);
-}
+        .airline-nav .navbar-brand:hover {
+            background-color: var(--emirates-dark-red);
+            transform: translateY(2px);
+        }
 
-.airline-nav .navbar-brand i {
-    font-size: 1.25rem;
-    margin-bottom: 2px;
-}
+        .airline-nav .navbar-brand i {
+            font-size: 1.25rem;
+            margin-bottom: 2px;
+        }
 
-.airline-nav .navbar-brand span {
-    color: var(--emirates-gold);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    display: block;
-    margin-top: -2px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 700;
-}
+        .airline-nav .navbar-brand span {
+            color: var(--emirates-gold);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-top: -2px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
 
-/* Navbar Links colors */
-.airline-nav .nav-link {
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: #222222 !important;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 0.5rem 1rem !important;
-    transition: all 0.25s ease;
-}
+    /* Navbar Links colors */
+    .airline-nav .nav-link {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #222222 !important;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 0.5rem 1rem !important;
+        transition: all 0.25s ease;
+    }
 
-.airline-nav .nav-link:hover, 
-.airline-nav .nav-item.active .nav-link {
-    color: var(--emirates-red) !important;
-    transform: translateY(-1px);
-}
+        .airline-nav .nav-link:hover,
+        .airline-nav .nav-item.active .nav-link {
+            color: var(--emirates-red) !important;
+            transform: translateY(-1px);
+        }
 
-.airline-nav .btn-airline {
-    margin-left: 0.5rem;
-}
+    .airline-nav .btn-airline {
+        margin-left: 0.5rem;
+    }
 
 /* Body padding for sticky header */
 body.inner-page, body.home-page {
     padding-top: 76px;
 }
 
-body.inner-page header, body.home-page header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1050;
-}
+    body.inner-page header, body.home-page header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+    }
 
 /* Buttons */
 .btn-airline {
@@ -154,17 +156,17 @@ body.inner-page header, body.home-page header {
     box-shadow: 0 4px 10px rgba(215, 25, 33, 0.15);
 }
 
-.btn-airline:hover, .btn-airline:focus {
-    background-color: var(--emirates-dark-red);
-    border-color: var(--emirates-dark-red);
-    color: var(--emirates-white);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(215, 25, 33, 0.3);
-}
+    .btn-airline:hover, .btn-airline:focus {
+        background-color: var(--emirates-dark-red);
+        border-color: var(--emirates-dark-red);
+        color: var(--emirates-white);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(215, 25, 33, 0.3);
+    }
 
-.btn-airline:active {
-    transform: translateY(0);
-}
+    .btn-airline:active {
+        transform: translateY(0);
+    }
 
 .btn-airline-outline {
     background: transparent;
@@ -179,12 +181,12 @@ body.inner-page header, body.home-page header {
     transition: all 0.25s ease;
 }
 
-.btn-airline-outline:hover {
-    background: var(--emirates-gold);
-    color: var(--emirates-white);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(179, 154, 89, 0.2);
-}
+    .btn-airline-outline:hover {
+        background: var(--emirates-gold);
+        color: var(--emirates-white);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(179, 154, 89, 0.2);
+    }
 
 /* Inner Page Hero Header */
 .inner-hero-section {
@@ -244,11 +246,11 @@ body.inner-page header, body.home-page header {
     transition: all 0.2s;
 }
 
-.dropdown-item:hover {
-    background-color: #fcfbf7;
-    color: var(--emirates-red);
-    padding-left: 1.25rem;
-}
+    .dropdown-item:hover {
+        background-color: #fcfbf7;
+        color: var(--emirates-red);
+        padding-left: 1.25rem;
+    }
 
 /* Footer */
 .footer {
@@ -259,16 +261,16 @@ body.inner-page header, body.home-page header {
     font-size: 0.9rem;
 }
 
-.footer a {
-    color: var(--emirates-gold);
-    text-decoration: none;
-    transition: color 0.2s;
-}
+    .footer a {
+        color: var(--emirates-gold);
+        text-decoration: none;
+        transition: color 0.2s;
+    }
 
-.footer a:hover {
-    color: white;
-    text-decoration: underline;
-}
+        .footer a:hover {
+            color: white;
+            text-decoration: underline;
+        }
 
 /* =========================================
    DASHBOARD / PORTAL DESIGN
@@ -325,10 +327,10 @@ body.inner-page header, body.home-page header {
     transition: all 0.25s ease;
 }
 
-.sidebar-toggle-btn:hover {
-    background: var(--emirates-dark-red);
-    transform: scale(1.05);
-}
+    .sidebar-toggle-btn:hover {
+        background: var(--emirates-dark-red);
+        transform: scale(1.05);
+    }
 
 .sidebar-backdrop {
     position: fixed;
@@ -341,10 +343,10 @@ body.inner-page header, body.home-page header {
     backdrop-filter: blur(2px);
 }
 
-.sidebar-backdrop.show {
-    opacity: 1;
-    pointer-events: auto;
-}
+    .sidebar-backdrop.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
 
 /* Dashboard Navigation */
 .dash-nav-item {
@@ -361,24 +363,24 @@ body.inner-page header, body.home-page header {
     border: 1px solid transparent;
 }
 
-.dash-nav-item i {
-    width: 20px;
-    margin-right: 14px;
-    font-size: 1.15rem;
-}
+    .dash-nav-item i {
+        width: 20px;
+        margin-right: 14px;
+        font-size: 1.15rem;
+    }
 
-.dash-nav-item:hover {
-    background: #fdfcf7;
-    color: var(--emirates-gold);
-    border-color: rgba(179, 154, 89, 0.15);
-}
+    .dash-nav-item:hover {
+        background: #fdfcf7;
+        color: var(--emirates-gold);
+        border-color: rgba(179, 154, 89, 0.15);
+    }
 
-.dash-nav-item.active {
-    background: #fdf8e6;
-    color: var(--dash-accent);
-    border-color: rgba(179, 154, 89, 0.25);
-    box-shadow: 0 2px 6px rgba(179, 154, 89, 0.05);
-}
+    .dash-nav-item.active {
+        background: #fdf8e6;
+        color: var(--dash-accent);
+        border-color: rgba(179, 154, 89, 0.25);
+        box-shadow: 0 2px 6px rgba(179, 154, 89, 0.05);
+    }
 
 /* Stat Cards */
 .mini-stat-card {
@@ -419,9 +421,9 @@ body.inner-page header, body.home-page header {
     font-size: 0.85rem;
 }
 
-.booking-feed-item:last-child {
-    border-bottom: none;
-}
+    .booking-feed-item:last-child {
+        border-bottom: none;
+    }
 
 .flight-path-indicator {
     height: 2px;
@@ -430,18 +432,23 @@ body.inner-page header, body.home-page header {
     margin: 15px 0;
 }
 
-.flight-path-indicator::before, .flight-path-indicator::after {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--dash-accent);
-    position: absolute;
-    top: -3px;
-}
+    .flight-path-indicator::before, .flight-path-indicator::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--dash-accent);
+        position: absolute;
+        top: -3px;
+    }
 
-.flight-path-indicator::before { left: 0; }
-.flight-path-indicator::after { right: 0; }
+    .flight-path-indicator::before {
+        left: 0;
+    }
+
+    .flight-path-indicator::after {
+        right: 0;
+    }
 
 .status-badge-outline {
     font-size: 0.7rem;
@@ -467,60 +474,72 @@ body.inner-page header, body.home-page header {
     --emirates-white: #1e1e1e;
 }
 
-[data-theme='dark'] body { 
-    background-color: var(--dash-bg); 
-    color: #e0e0e0; 
-}
-[data-theme='dark'] .dash-sidebar, 
-[data-theme='dark'] .dash-right-feed { 
-    background: var(--dash-sidebar); 
-    border-color: var(--dash-border); 
-}
-[data-theme='dark'] .dash-card-main, 
-[data-theme='dark'] .mini-stat-card { 
-    background: var(--dash-card); 
-    border-color: var(--dash-border); 
-    color: #ffffff; 
-}
-[data-theme='dark'] .table { 
-    color: #e0e0e0 !important; 
-}
-[data-theme='dark'] .table-hover tbody tr:hover {
-    background-color: rgba(255, 255, 255, 0.02) !important;
-}
-[data-theme='dark'] .bg-light, 
-[data-theme='dark'] .table-light { 
-    background-color: #2a2a2a !important; 
-    color: #fff !important; 
-}
-[data-theme='dark'] .dash-nav-item:hover { 
-    background: #262626; 
-    color: var(--dash-accent); 
-}
-[data-theme='dark'] .dash-nav-item.active {
-    background: #332d1d;
-    color: var(--dash-accent);
-}
-[data-theme='dark'] .btn-white { 
-    background: #2a2a2a; 
-    color: #fff; 
-    border-color: #3a3a3a; 
-}
-[data-theme='dark'] .form-control { 
-    background-color: #262626; 
-    border-color: #3a3a3a; 
-    color: #fff; 
-}
-[data-theme='dark'] .form-control:focus {
-    background-color: #2e2e2e;
-}
-[data-theme='dark'] .stat-icon-box { 
-    background: #2e2e2e; 
-    color: var(--dash-accent); 
-}
-[data-theme='dark'] .text-muted {
-    color: #a5a5b5 !important;
-}
+    [data-theme='dark'] body {
+        background-color: var(--dash-bg);
+        color: #e0e0e0;
+    }
+
+    [data-theme='dark'] .dash-sidebar,
+    [data-theme='dark'] .dash-right-feed {
+        background: var(--dash-sidebar);
+        border-color: var(--dash-border);
+    }
+
+    [data-theme='dark'] .dash-card-main,
+    [data-theme='dark'] .mini-stat-card {
+        background: var(--dash-card);
+        border-color: var(--dash-border);
+        color: #ffffff;
+    }
+
+    [data-theme='dark'] .table {
+        color: #e0e0e0 !important;
+    }
+
+    [data-theme='dark'] .table-hover tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.02) !important;
+    }
+
+    [data-theme='dark'] .bg-light,
+    [data-theme='dark'] .table-light {
+        background-color: #2a2a2a !important;
+        color: #fff !important;
+    }
+
+    [data-theme='dark'] .dash-nav-item:hover {
+        background: #262626;
+        color: var(--dash-accent);
+    }
+
+    [data-theme='dark'] .dash-nav-item.active {
+        background: #332d1d;
+        color: var(--dash-accent);
+    }
+
+    [data-theme='dark'] .btn-white {
+        background: #2a2a2a;
+        color: #fff;
+        border-color: #3a3a3a;
+    }
+
+    [data-theme='dark'] .form-control {
+        background-color: #262626;
+        border-color: #3a3a3a;
+        color: #fff;
+    }
+
+        [data-theme='dark'] .form-control:focus {
+            background-color: #2e2e2e;
+        }
+
+    [data-theme='dark'] .stat-icon-box {
+        background: #2e2e2e;
+        color: var(--dash-accent);
+    }
+
+    [data-theme='dark'] .text-muted {
+        color: #a5a5b5 !important;
+    }
 
 /* =========================================
    FORM FIELD ENHANCEMENTS & VALIDATIONS
@@ -533,22 +552,33 @@ body.inner-page header, body.home-page header {
     transition: all 0.25s ease;
 }
 
-.form-control:focus, .form-select:focus {
-    border-color: var(--emirates-gold);
-    box-shadow: 0 0 0 3.5px rgba(179, 154, 89, 0.18);
-    outline: none;
-}
+    .form-control:focus, .form-select:focus {
+        border-color: var(--emirates-gold);
+        box-shadow: 0 0 0 3.5px rgba(179, 154, 89, 0.18);
+        outline: none;
+    }
 
-.form-control.is-invalid, .form-select.is-invalid {
-    border-color: var(--emirates-red) !important;
-    background-image: none !important;
-    box-shadow: 0 0 0 3px rgba(215, 25, 33, 0.15) !important;
-}
+    .form-control.is-invalid, .form-select.is-invalid {
+        border-color: var(--emirates-red) !important;
+        background-image: none !important;
+        box-shadow: 0 0 0 3px rgba(215, 25, 33, 0.15) !important;
+    }
 
-.form-control.is-valid, .form-select.is-valid {
-    border-color: #28a745 !important;
-    background-image: none !important;
-    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1) !important;
+    .form-control.is-valid, .form-select.is-valid {
+        border-color: #28a745 !important;
+        background-image: none !important;
+        box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1) !important;
+    }
+
+/* Reserve space for validation messages so the form doesn't grow/shift */
+.text-danger,
+.field-validation-error,
+.field-validation-valid {
+    display: block;
+    min-height: 20px;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    line-height: 1.3;
 }
 
 .shake-anim {
@@ -556,11 +586,37 @@ body.inner-page header, body.home-page header {
 }
 
 @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-6px); }
-    40%, 80% { transform: translateX(6px); }
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    20%, 60% {
+        transform: translateX(-6px);
+    }
+
+    40%, 80% {
+        transform: translateX(6px);
+    }
 }
 
+/* =========================================
+   VALIDATION MESSAGE SPACE RESERVATION
+   (prevents form from growing/shifting)
+   ========================================= */
+.text-danger,
+.field-validation-error,
+.field-validation-valid {
+    display: block;
+    min-height: 20px;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+    line-height: 1.3;
+}
+
+/* Optional: keep spacing consistent even when no error class exists yet */
+.mb-3, .form-group {
+    margin-bottom: 1rem !important;
+}
 /* =========================================
    AIRLINE CARD / ROUTE VISUALIZATION
    ========================================= */
@@ -572,11 +628,11 @@ body.inner-page header, body.home-page header {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
 }
 
-.airline-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(179, 154, 89, 0.12);
-    border-color: rgba(179, 154, 89, 0.4);
-}
+    .airline-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(179, 154, 89, 0.12);
+        border-color: rgba(179, 154, 89, 0.4);
+    }
 
 .route-container {
     display: flex;
@@ -589,19 +645,19 @@ body.inner-page header, body.home-page header {
     min-width: 80px;
 }
 
-.route-airport h4 {
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 0;
-    color: var(--emirates-dark);
-}
+    .route-airport h4 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 0;
+        color: var(--emirates-dark);
+    }
 
-.route-airport span {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    color: #666;
-    font-weight: 600;
-}
+    .route-airport span {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: #666;
+        font-weight: 600;
+    }
 
 .route-line-wrapper {
     flex: 1;
@@ -625,25 +681,25 @@ body.inner-page header, body.home-page header {
     position: relative;
 }
 
-.route-visual-line .route-plane {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: white;
-    padding: 0 8px;
-    color: var(--emirates-gold);
-    font-size: 0.95rem;
-    z-index: 2;
-    transition: all 0.5s ease;
-}
+    .route-visual-line .route-plane {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 0 8px;
+        color: var(--emirates-gold);
+        font-size: 0.95rem;
+        z-index: 2;
+        transition: all 0.5s ease;
+    }
 
 .airline-card:hover .route-plane {
     color: var(--emirates-red);
     transform: translate(-50%, -50%) scale(1.15);
 }
 
-.route-visual-line::before, 
+.route-visual-line::before,
 .route-visual-line::after {
     content: '';
     width: 8px;
@@ -654,8 +710,15 @@ body.inner-page header, body.home-page header {
     top: -3px;
 }
 
-.route-visual-line::before { left: 0; background: var(--emirates-gold); }
-.route-visual-line::after { right: 0; background: var(--emirates-red); }
+.route-visual-line::before {
+    left: 0;
+    background: var(--emirates-gold);
+}
+
+.route-visual-line::after {
+    right: 0;
+    background: var(--emirates-red);
+}
 
 /* Boarding Pass Style Card */
 .boarding-pass-card {
@@ -687,20 +750,25 @@ body.inner-page header, body.home-page header {
     margin: 2rem 0;
 }
 
-.boarding-pass-divider::before, 
-.boarding-pass-divider::after {
-    content: '';
-    width: 20px;
-    height: 20px;
-    background: var(--emirates-bg);
-    border-radius: 50%;
-    position: absolute;
-    top: -10px;
-    z-index: 2;
-}
+    .boarding-pass-divider::before,
+    .boarding-pass-divider::after {
+        content: '';
+        width: 20px;
+        height: 20px;
+        background: var(--emirates-bg);
+        border-radius: 50%;
+        position: absolute;
+        top: -10px;
+        z-index: 2;
+    }
 
-.boarding-pass-divider::before { left: -31px; }
-.boarding-pass-divider::after { right: -31px; }
+    .boarding-pass-divider::before {
+        left: -31px;
+    }
+
+    .boarding-pass-divider::after {
+        right: -31px;
+    }
 
 /* =========================================
    BOOKING PROGRESS STEPS INDICATOR
@@ -713,16 +781,16 @@ body.inner-page header, body.home-page header {
     margin: 0 auto 3rem;
 }
 
-.booking-steps-bar::before {
-    content: '';
-    position: absolute;
-    top: 20px;
-    left: 10%;
-    right: 10%;
-    height: 3px;
-    background: #e0dcd0;
-    z-index: 1;
-}
+    .booking-steps-bar::before {
+        content: '';
+        position: absolute;
+        top: 20px;
+        left: 10%;
+        right: 10%;
+        height: 3px;
+        background: #e0dcd0;
+        z-index: 1;
+    }
 
 .step-node {
     display: flex;
@@ -829,24 +897,24 @@ body.inner-page header, body.home-page header {
     transition: all 0.2s ease;
 }
 
-.seat-item:hover:not(.occupied) {
-    background: var(--emirates-gold);
-    color: white;
-    border-color: var(--emirates-gold);
-}
+    .seat-item:hover:not(.occupied) {
+        background: var(--emirates-gold);
+        color: white;
+        border-color: var(--emirates-gold);
+    }
 
-.seat-item.selected {
-    background: var(--emirates-red) !important;
-    border-color: var(--emirates-red) !important;
-    color: white !important;
-}
+    .seat-item.selected {
+        background: var(--emirates-red) !important;
+        border-color: var(--emirates-red) !important;
+        color: white !important;
+    }
 
-.seat-item.occupied {
-    background: #e2dfd5;
-    border-color: #d1cbc0;
-    color: #a0998f;
-    cursor: not-allowed;
-}
+    .seat-item.occupied {
+        background: #e2dfd5;
+        border-color: #d1cbc0;
+        color: #a0998f;
+        cursor: not-allowed;
+    }
 
 .seat-aisle {
     width: 25px;
@@ -874,44 +942,52 @@ body.inner-page header, body.home-page header {
 }
 
 /* =========================================
-   AUTH PAGES SPLIT SCREEN & CARD
+   AUTH PAGES - CENTERED CARD (clean, no image)
    ========================================= */
 .auth-split-container {
     min-height: calc(100vh - 76px);
     display: flex;
-    background: white;
-}
-
-.auth-sidebar-banner {
-    flex: 1.1;
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?q=80&w=1974&auto=format&fit=crop') no-repeat center center;
-    background-size: cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 4rem;
-    color: white;
-    border-right: 3px solid var(--emirates-gold);
-}
-
-.auth-form-panel {
-    flex: 1;
-    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 3rem;
     background-color: var(--emirates-bg);
+    padding: 2.5rem 1rem;
+}
+
+.auth-brand-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+    .auth-brand-header h1 {
+        color: var(--emirates-dark);
+        letter-spacing: 0.5px;
+    }
+
+    .auth-brand-header .brand-accent {
+        color: var(--emirates-gold);
+    }
+
+.auth-form-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .auth-card {
     width: 100%;
-    max-width: 480px;
-    background: white;
-    border-radius: 12px;
+    max-width: 440px;
+    background: var(--emirates-white);
+    border-radius: 14px;
     padding: 2.5rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(179,154,89,0.15);
+    box-shadow: 0 4px 24px rgba(18, 18, 18, 0.06);
+    border: 1px solid rgba(179, 154, 89, 0.15);
+    border-top: 3px solid var(--emirates-gold);
 }
+
+    .auth-card.auth-card-wide {
+        max-width: 560px;
+    }
 
 /* Password strength progress colors */
 #password-strength-meter .progress-bar {
@@ -931,9 +1007,9 @@ body.inner-page header, body.home-page header {
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
-.profile-preview-box.has-image {
-    border-color: #28a745;
-}
+    .profile-preview-box.has-image {
+        border-color: #28a745;
+    }
 
 /* =========================================
    RESPONSIVE LAYOUTS & TABLE CARDS
@@ -942,6 +1018,7 @@ body.inner-page header, body.home-page header {
     .dash-sidebar {
         width: 240px;
     }
+
     .dash-right-feed {
         width: 280px;
     }
@@ -952,7 +1029,7 @@ body.inner-page header, body.home-page header {
     .dash-container {
         flex-direction: column;
     }
-    
+
     .dash-sidebar {
         position: fixed;
         left: -280px;
@@ -963,40 +1040,31 @@ body.inner-page header, body.home-page header {
         transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         box-shadow: 15px 0 35px rgba(0, 0, 0, 0.15);
     }
-    
-    .dash-sidebar.show {
-        left: 0;
-    }
-    
+
+        .dash-sidebar.show {
+            left: 0;
+        }
+
     .dash-content {
         padding: 1.5rem;
         margin-bottom: 60px; /* space for toggle button */
     }
-    
+
     .dash-right-feed {
         width: 100%;
         border-left: none;
         border-top: 1px solid var(--dash-border);
         padding: 1.5rem;
     }
-    
-    /* Split authentication panel stacks vertically */
+
+    /* Auth card - tighter spacing on tablets */
     .auth-split-container {
-        flex-direction: column;
         min-height: auto;
-    }
-    
-    .auth-sidebar-banner {
-        padding: 3rem 1.5rem;
-        min-height: 250px;
-        justify-content: center;
-        text-align: center;
-        border-right: none;
-        border-bottom: 3px solid var(--emirates-gold);
-    }
-    
-    .auth-form-panel {
         padding: 2rem 1rem;
+    }
+
+    .auth-card {
+        padding: 2rem 1.5rem;
     }
 }
 
@@ -1006,11 +1074,11 @@ body.inner-page header, body.home-page header {
         margin-bottom: 0.75rem;
         text-align: left !important;
     }
-    
-    .airline-card .card-body .row > div:last-child {
-        margin-bottom: 0;
-        margin-top: 0.5rem;
-    }
+
+        .airline-card .card-body .row > div:last-child {
+            margin-bottom: 0;
+            margin-top: 0.5rem;
+        }
 
     /* Convert standard responsive tables to stacked cards on mobile */
     .table-responsive-card table,
@@ -1022,11 +1090,11 @@ body.inner-page header, body.home-page header {
         display: block;
     }
 
-    .table-responsive-card thead tr {
-        position: absolute;
-        top: -9999px;
-        left: -9999px;
-    }
+        .table-responsive-card thead tr {
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
 
     .table-responsive-card tr {
         border: 1px solid var(--dash-border);
@@ -1047,24 +1115,24 @@ body.inner-page header, body.home-page header {
         min-height: 40px;
     }
 
-    .table-responsive-card td:last-child {
-        border-bottom: 0;
-    }
+        .table-responsive-card td:last-child {
+            border-bottom: 0;
+        }
 
-    .table-responsive-card td::before {
-        position: absolute;
-        top: 50%;
-        left: 10px;
-        width: 40%;
-        padding-right: 10px;
-        white-space: nowrap;
-        text-align: left;
-        font-weight: 700;
-        transform: translateY(-50%);
-        content: attr(data-label);
-        font-size: 0.8rem;
-        color: #666;
-    }
+        .table-responsive-card td::before {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            width: 40%;
+            padding-right: 10px;
+            white-space: nowrap;
+            text-align: left;
+            font-weight: 700;
+            transform: translateY(-50%);
+            content: attr(data-label);
+            font-size: 0.8rem;
+            color: #666;
+        }
 }
 
 @media (max-width: 575.98px) {
@@ -1072,9 +1140,11 @@ body.inner-page header, body.home-page header {
     body.inner-page {
         padding-top: 70px;
     }
+
     .inner-hero-section {
         padding: 3rem 0;
     }
+
     .premium-card, .glass-panel {
         padding: 1.5rem;
     }
@@ -1114,9 +1184,9 @@ body.inner-page header, body.home-page header {
     transition: opacity 1.5s ease-in-out;
 }
 
-.carousel-item-bg.active {
-    opacity: 1;
-}
+    .carousel-item-bg.active {
+        opacity: 1;
+    }
 
 .hero-overlay {
     position: absolute;
@@ -1179,21 +1249,21 @@ body.inner-page header, body.home-page header {
     flex-direction: column;
 }
 
-.hero-stat strong {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--emirates-gold);
-    line-height: 1.2;
-}
+    .hero-stat strong {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--emirates-gold);
+        line-height: 1.2;
+    }
 
-.hero-stat span {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: rgba(255, 255, 255, 0.7);
-    margin-top: 2px;
-}
+    .hero-stat span {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 2px;
+    }
 
 .hero-carousel-dots {
     position: absolute;
@@ -1205,22 +1275,22 @@ body.inner-page header, body.home-page header {
     z-index: 4;
 }
 
-.hero-carousel-dots .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.5);
-    background: transparent;
-    padding: 0;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
+    .hero-carousel-dots .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
 
-.hero-carousel-dots .dot.active {
-    background: var(--emirates-gold);
-    border-color: var(--emirates-gold);
-    transform: scale(1.2);
-}
+        .hero-carousel-dots .dot.active {
+            background: var(--emirates-gold);
+            border-color: var(--emirates-gold);
+            transform: scale(1.2);
+        }
 
 .hero-scroll-hint {
     position: absolute;
@@ -1235,23 +1305,24 @@ body.inner-page header, body.home-page header {
     transition: color 0.3s;
 }
 
-.hero-scroll-hint:hover {
-    color: var(--emirates-gold);
-}
+    .hero-scroll-hint:hover {
+        color: var(--emirates-gold);
+    }
 
-.hero-scroll-hint span {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    display: block;
-    margin-bottom: 5px;
-}
+    .hero-scroll-hint span {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        display: block;
+        margin-bottom: 5px;
+    }
 
 @keyframes fadeInUp {
     from {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1262,9 +1333,11 @@ body.inner-page header, body.home-page header {
     0%, 20%, 50%, 80%, 100% {
         transform: translate(-50%, 0);
     }
+
     40% {
         transform: translate(-50%, -10px);
     }
+
     60% {
         transform: translate(-50%, -5px);
     }
@@ -1290,12 +1363,12 @@ body.inner-page header, body.home-page header {
     margin-bottom: 1.75rem;
 }
 
-.widget-header h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #111111;
-}
+    .widget-header h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #111111;
+    }
 
 .widget-badge {
     background: #fdf8e6;
@@ -1317,40 +1390,40 @@ body.inner-page header, body.home-page header {
     padding-bottom: 0.75rem;
 }
 
-.trip-type-toggle input[type="radio"] {
-    display: none;
-}
+    .trip-type-toggle input[type="radio"] {
+        display: none;
+    }
 
-.trip-type-toggle label {
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: #777777;
-    cursor: pointer;
-    position: relative;
-    padding-bottom: 0.75rem;
-    transition: all 0.3s ease;
-}
+    .trip-type-toggle label {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #777777;
+        cursor: pointer;
+        position: relative;
+        padding-bottom: 0.75rem;
+        transition: all 0.3s ease;
+    }
 
-.trip-type-toggle label::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--emirates-red);
-    transform: scaleX(0);
-    transition: transform 0.3s ease;
-}
+        .trip-type-toggle label::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--emirates-red);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
 
-.trip-type-toggle input[type="radio"]:checked + label {
-    color: var(--emirates-red);
-    font-weight: 700;
-}
+    .trip-type-toggle input[type="radio"]:checked + label {
+        color: var(--emirates-red);
+        font-weight: 700;
+    }
 
-.trip-type-toggle input[type="radio"]:checked + label::after {
-    transform: scaleX(1);
-}
+        .trip-type-toggle input[type="radio"]:checked + label::after {
+            transform: scaleX(1);
+        }
 
 .airport-field-group {
     display: flex;
@@ -1359,9 +1432,9 @@ body.inner-page header, body.home-page header {
     position: relative;
 }
 
-.airport-field-group .form-floating {
-    flex: 1;
-}
+    .airport-field-group .form-floating {
+        flex: 1;
+    }
 
 .swap-airports {
     width: 42px;
@@ -1380,12 +1453,12 @@ body.inner-page header, body.home-page header {
     flex-shrink: 0;
 }
 
-.swap-airports:hover {
-    background: var(--emirates-red);
-    border-color: var(--emirates-red);
-    color: #ffffff;
-    transform: rotate(180deg);
-}
+    .swap-airports:hover {
+        background: var(--emirates-red);
+        border-color: var(--emirates-red);
+        color: #ffffff;
+        transform: rotate(180deg);
+    }
 
 .btn-search-flights {
     width: 100%;
@@ -1498,14 +1571,14 @@ body.inner-page header, body.home-page header {
     border-color: rgba(179, 154, 89, 0.35);
 }
 
-.destination-card:hover .dest-bg {
-    transform: scale(1.08);
-}
+    .destination-card:hover .dest-bg {
+        transform: scale(1.08);
+    }
 
-.destination-card:hover .btn-dest {
-    opacity: 1;
-    transform: translateY(0);
-}
+    .destination-card:hover .btn-dest {
+        opacity: 1;
+        transform: translateY(0);
+    }
 
 .btn-dest:hover {
     background: #ffffff;

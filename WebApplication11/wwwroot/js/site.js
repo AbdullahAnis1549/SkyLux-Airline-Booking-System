@@ -14,11 +14,27 @@ function clearError(input, span) {
     }
 }
 
+function getErrorSpan(input) {
+    let name = input.attr('name') || '';
+    let id = input.attr('id') || '';
+    let parentForm = input.closest('form');
+    let searchScope = parentForm.length ? parentForm : $('body');
+    let errorSpan = searchScope.find(`span[data-valmsg-for="${name}"], span[data-valmsg-for="${id}"], span[data-valmsg-for="${name.toLowerCase()}"], span[data-valmsg-for="${id.toLowerCase()}"]`).first();
+    
+    if (!errorSpan.length) {
+        let container = input.parent('.input-group').length ? input.parent('.input-group') : input;
+        container.after(`<span class="text-danger small d-block mt-1" data-valmsg-for="${id || name}"></span>`);
+        errorSpan = container.next(`span[data-valmsg-for="${id || name}"]`);
+    }
+    return errorSpan;
+}
+
 function updatePasswordStrength(password) {
     let strengthDiv = $('#password-strength-meter');
     if (!strengthDiv.length && $('#Password').length) {
         // create it dynamically under Password field
-        $('#Password').parent().append(`
+        let container = $('#Password').parent('.input-group').length ? $('#Password').parent('.input-group') : $('#Password');
+        container.after(`
             <div id="password-strength-meter" class="mt-2" style="display:none;">
                 <div class="progress" style="height: 6px; background-color: rgba(0,0,0,0.06);">
                     <div id="strength-bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
@@ -64,11 +80,7 @@ $(document).ready(function() {
         if (val.length > 11) val = val.substring(0, 11);
         $(this).val(val);
         
-        let errorSpan = $('span[data-valmsg-for="Phone"]');
-        if (!errorSpan.length) {
-            $(this).after('<span class="text-danger small d-block mt-1" data-valmsg-for="Phone"></span>');
-            errorSpan = $('span[data-valmsg-for="Phone"]');
-        }
+        let errorSpan = getErrorSpan($(this));
         
         if (val.length === 0) {
             showError($(this), errorSpan, "Phone number is required");
@@ -84,11 +96,7 @@ $(document).ready(function() {
     // Email validation (must be @gmail.com)
     $('#Email').on('input blur', function() {
         let val = $(this).val().trim();
-        let errorSpan = $('span[data-valmsg-for="Email"]');
-        if (!errorSpan.length) {
-            $(this).after('<span class="text-danger small d-block mt-1" data-valmsg-for="Email"></span>');
-            errorSpan = $('span[data-valmsg-for="Email"]');
-        }
+        let errorSpan = getErrorSpan($(this));
         
         let emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
         if (val.length === 0) {
@@ -103,11 +111,7 @@ $(document).ready(function() {
     // Name validation
     $('#Name').on('input blur', function() {
         let val = $(this).val().trim();
-        let errorSpan = $('span[data-valmsg-for="Name"]');
-        if (!errorSpan.length) {
-            $(this).after('<span class="text-danger small d-block mt-1" data-valmsg-for="Name"></span>');
-            errorSpan = $('span[data-valmsg-for="Name"]');
-        }
+        let errorSpan = getErrorSpan($(this));
         
         let nameRegex = /^[a-zA-Z\s]+$/;
         if (val.length === 0) {
@@ -124,11 +128,7 @@ $(document).ready(function() {
     // Password validation & strength
     $('#Password').on('input blur', function() {
         let val = $(this).val();
-        let errorSpan = $('span[data-valmsg-for="Password"]');
-        if (!errorSpan.length) {
-            $(this).after('<span class="text-danger small d-block mt-1" data-valmsg-for="Password"></span>');
-            errorSpan = $('span[data-valmsg-for="Password"]');
-        }
+        let errorSpan = getErrorSpan($(this));
         
         if (val.length === 0) {
             showError($(this), errorSpan, "Password is required");
@@ -147,11 +147,7 @@ $(document).ready(function() {
     // Confirm password validation
     $('#ConfirmedPassword').on('input blur', function() {
         let val = $(this).val();
-        let errorSpan = $('span[data-valmsg-for="ConfirmedPassword"]');
-        if (!errorSpan.length) {
-            $(this).after('<span class="text-danger small d-block mt-1" data-valmsg-for="ConfirmedPassword"></span>');
-            errorSpan = $('span[data-valmsg-for="ConfirmedPassword"]');
-        }
+        let errorSpan = getErrorSpan($(this));
         
         let passVal = $('#Password').val();
         if (val.length === 0) {
