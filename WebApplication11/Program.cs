@@ -43,9 +43,11 @@ using (var scope = app.Services.CreateScope())
         var context = services.GetRequiredService<ApplicationDbContext>();
         context.Database.Migrate();
 
-        // Seed professional data
+        // Seed professional data (flights, offers, images only)
         DataSeeder.SeedData(context);
-        UserAndBookingSeeder.SeedUsersAndBookings(context);
+
+        // Uncomment below to seed users and bookings
+        // UserAndBookingSeeder.SeedUsersAndBookings(context);
     }
     catch (Exception ex)
     {
