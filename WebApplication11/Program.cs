@@ -34,7 +34,7 @@ builder.Services.AddSession(options =>
 
 var app = builder.Build();
 
-// Apply pending migrations automatically
+// Apply pending migrations automatically and seed data
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -42,11 +42,15 @@ using (var scope = app.Services.CreateScope())
     {
         var context = services.GetRequiredService<ApplicationDbContext>();
         context.Database.Migrate();
+
+        // Seed professional data
+        DataSeeder.SeedData(context);
+        UserAndBookingSeeder.SeedUsersAndBookings(context);
     }
     catch (Exception ex)
     {
         var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "An error occurred while migrating the database.");
+        logger.LogError(ex, "An error occurred while migrating or seeding the database.");
     }
 }
 

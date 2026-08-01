@@ -176,17 +176,71 @@
         @RenderBody()
     </main>
 
-    <footer class="footer mt-auto">
-        <div class="container text-center">
-            <p class="mb-2">
-                <i class="fa-solid fa-plane-tail me-1"></i> SkyLux Airlines &copy; 2026. All rights reserved.
-            </p>
-            <div class="d-flex justify-content-center gap-3">
-                <a href="#">Privacy Policy</a>
-                <span class="text-white opacity-25">|</span>
-                <a href="#">Terms and Conditions</a>
-                <span class="text-white opacity-25">|</span>
-                <a href="#">Contact Us</a>
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Brand -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="footer-brand-name">
+                            <i class="fa-solid fa-plane-tail me-2" style="color:var(--sky-gold);"></i>
+                            Sky<span>Lux</span>
+                        </div>
+                        <p class="footer-tagline">The new standard of global travel.<br>Premium journeys. Unmatched service.</p>
+                        <div class="footer-social">
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <!-- Explore -->
+                    <div class="col-lg-2 col-sm-6">
+                        <h5 class="footer-col-title">Explore</h5>
+                        <ul class="footer-links">
+                            <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                            <li><a asp-controller="Home" asp-action="FlightList">Book a Flight</a></li>
+                            <li><a asp-controller="Home" asp-action="Offers">Offers &amp; Deals</a></li>
+                            <li><a asp-controller="Booking" asp-action="MyBookings">My Bookings</a></li>
+                        </ul>
+                    </div>
+                    <!-- Travel Info -->
+                    <div class="col-lg-2 col-sm-6">
+                        <h5 class="footer-col-title">Travel Info</h5>
+                        <ul class="footer-links">
+                            <li><a href="#">Baggage Policy</a></li>
+                            <li><a href="#">Check-in Online</a></li>
+                            <li><a href="#">Flight Status</a></li>
+                            <li><a href="#">Travel Insurance</a></li>
+                        </ul>
+                    </div>
+                    <!-- Company -->
+                    <div class="col-lg-2 col-sm-6">
+                        <h5 class="footer-col-title">Company</h5>
+                        <ul class="footer-links">
+                            <li><a href="#">About SkyLux</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press Room</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                        </ul>
+                    </div>
+                    <!-- Contact -->
+                    <div class="col-lg-2 col-sm-6">
+                        <h5 class="footer-col-title">Support</h5>
+                        <ul class="footer-links">
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms &amp; Conditions</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span><i class="fa-solid fa-plane-tail me-1"></i> &copy; 2026 SkyLux Airlines. All rights reserved.</span>
+                <span>Crafted with <i class="fa-solid fa-heart" style="color:var(--sky-red);"></i> for seamless travel</span>
             </div>
         </div>
     </footer>
@@ -239,8 +293,6 @@
             localStorage.setItem('theme', newTheme);
         }
     </script>
-    @if (isHomePage && !isPortalPage)
-    {
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             var navbar = document.getElementById('mainNavbar');
